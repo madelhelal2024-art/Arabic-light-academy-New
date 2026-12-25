@@ -41,12 +41,18 @@ function shown(state: State, file: Row) {
 // its first reading (a file never changes once uploaded) and checked again
 // every hour. What is not public is never kept.
 class NotKept extends Error {}
+// Covers asked for at the same moment share one reading of the database.
+let reading: ReturnType<typeof load> | undefined;
+const loadOnce = () =>
+  (reading ??= load().finally(() => {
+    reading = undefined;
+  }));
 async function publicPicture(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   try {
     return await unstable_cache(
       async () => {
-        const { state } = await load(),
+        const { state } = await loadOnce(),
           file = state.rows.find((r) => r.id === id && r.kind === "file");
         if (!file || file.direct || !shown(state, file)) throw new NotKept();
         const bytes = Buffer.from(await new Response(await fetchFile(id)).arrayBuffer());
