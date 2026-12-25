@@ -6033,6 +6033,7 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .rise { display: grid; min-width: 0; }
 .learn-filters { position: relative; }
 .learn-filters button { position: relative; }
+.filter-lights { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .filter-light { position: absolute; top: 0; left: 0; border-radius: 99px; background: linear-gradient(135deg, #c56e32, #9d4017); pointer-events: none; }
 /* Until the light arrives its button reads like the others. */
 .learn-filters.moving button.on { background: transparent; color: var(--ink); }
