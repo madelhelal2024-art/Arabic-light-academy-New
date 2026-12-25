@@ -103,7 +103,12 @@
     box.setAttribute("aria-labelledby", "surah-window-title");
     document.body.append(box);
     const EASE = "cubic-bezier(.22, 1, .3, 1)";
-    let card = null, busy = false;
+    let card = null, pic = null, spare = null, busy = false;
+    const putBack = () => {
+      spare?.replaceWith(pic);
+      spare = null;
+      card?.classList.remove("lifted");
+    };
 
     // The window starts at the card's place and size, and goes back there.
     const morph = (closing) => {
@@ -129,7 +134,13 @@
       if (busy || box.open) return;
       busy = true;
       card = from;
-      const pic = card.querySelector(".surah-pic").cloneNode(true);
+      // The card's own picture moves to the window, so it is never loaded
+      // twice; a copy keeps its place in the hidden card.
+      pic = card.querySelector(".surah-pic");
+      spare = pic.cloneNode(true);
+      pic.replaceWith(spare);
+      const image = pic.querySelector("img");
+      if (image) image.loading = "eager";
       const more = card.parentElement.querySelector("template").content.cloneNode(true);
       box.replaceChildren(pic, more);
       box.querySelector(".sw-close").addEventListener("click", close);
@@ -145,7 +156,7 @@
       box.scrollTop = 0;
       box.classList.add("closing");
       const done = await morph(true);
-      card.classList.remove("lifted");
+      putBack();
       box.close();
       done.forEach((a) => a.cancel());
       card.focus({ preventScroll: true });
@@ -170,7 +181,7 @@
     addEventListener("pageshow", (e) => {
       if (!e.persisted || !box.open) return;
       box.close();
-      card?.classList.remove("lifted");
+      putBack();
     });
   }
 })();
