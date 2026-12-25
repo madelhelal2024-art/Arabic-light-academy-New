@@ -8,7 +8,7 @@ const useBefore = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Staff, who open the page many times a day, get a quicker count.
 export function CountUp({ value, quick }: { value: string | number; quick?: boolean }) {
-  const at = useRef<HTMLSpanElement>(null);
+  const at = useRef<HTMLDataElement>(null);
   const shown = useRef(0);
   const text = String(value);
   useBefore(() => {
@@ -45,5 +45,10 @@ export function CountUp({ value, quick }: { value: string | number; quick?: bool
       if (!over) settle();
     };
   }, [text, quick]);
-  return <span ref={at}>{text}</span>;
+  // Not a <span>: the cards style theirs, and the figure keeps its own look.
+  return (
+    <data ref={at} value={text}>
+      {text}
+    </data>
+  );
 }
