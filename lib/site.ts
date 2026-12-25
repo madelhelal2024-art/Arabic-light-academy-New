@@ -1086,7 +1086,15 @@ export function render(
     footer +
     '<script src="/website.js' + ASSET_V + '"></script>' +
     (editing ? "" : '<script src="/web-vitals.js' + ASSET_V + '" defer></script><script src="/assistant.js' + ASSET_V + '" defer></script>') +
+    // The home title's entrance (GSAP), used by motion.js.
+    (!editing && detail.slug === "home"
+      ? '<script src="/gsap/gsap.min.js' + ASSET_V + '"></script><script src="/gsap/SplitText.min.js' + ASSET_V + '"></script>'
+      : "") +
     (!editing ? '<script src="/v18/motion.js' + ASSET_V + '"></script>' : "") +
+    // The library's book cards and surah cards.
+    (/class="(volume-books|surah-grid)"/.test(more)
+      ? '<script src="/effects.js' + ASSET_V + '"></script>'
+      : "") +
     "</body></html>"
   );
 }

@@ -355,4 +355,7 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .rx-kinds a:hover{background:#271c13;color:#d99670}
 :where(html[data-theme="dark"]) .rx-main:fullscreen{background:#261d14}
 :where(html[data-theme="dark"]) .v15-icon{color:#d19276}
+:where(html[data-theme="dark"]) .surah-window{background:#1e2127}
+:where(html[data-theme="dark"]) .sw-books a:hover{background:#2b1e15}
+:where(html[data-theme="dark"]) .sw-close{background:#1e2127f0;color:#cfd0d9}
 /* Hand-written dark-theme rules for the website (appended to public/dark-site.css). */

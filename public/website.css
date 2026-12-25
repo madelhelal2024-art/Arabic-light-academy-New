@@ -1790,3 +1790,36 @@ footer h2 { color: #efb58c; font-size: 1rem; letter-spacing: normal; }
 .v15-icon { color: #8d4829; }
 .library-tabs a[aria-current="page"] { background: #a65324; }
 .header .actions .switch { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; }
+
+/* The home title's lines while they rise: room for Arabic marks above and
+   below the letters, so the mask never cuts them. */
+.ala-line-mask { padding-block: .22em; margin-block: -.22em; }
+.ala-line-mask + .ala-line-mask { margin-top: -.44em; }
+
+/* Book cards: a light that follows the pointer (effects.js). */
+.volume-book { position: relative; isolation: isolate; overflow: hidden; --spot-tone: #c4683a; }
+html[data-theme="dark"] .volume-book { --spot-tone: #f0a070; }
+.spot-light, .spot-edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.spot-light { z-index: -1; opacity: calc(var(--spot-on, 0) * .24); background: radial-gradient(circle 260px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-tone), color-mix(in srgb, var(--spot-tone) 45%, transparent) 35%, color-mix(in srgb, var(--spot-tone) 10%, transparent) 70%, transparent); }
+.spot-edge { inset: -1px; padding: 1.5px; opacity: var(--spot-on, 0); background: radial-gradient(circle 170px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-tone), transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* A surah card opened into its window (effects.js). */
+.surah-window { width: min(92vw, 440px); max-height: 92dvh; margin: auto; padding: 0; border: 0; border-radius: 24px; overflow: hidden auto; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(32, 24, 18, .35); }
+.surah-window::backdrop { background: rgba(32, 26, 22, .55); backdrop-filter: blur(3px); animation: sw-dim .3s both; }
+.surah-window.closing::backdrop { opacity: 0; transition: opacity .28s; animation: none; }
+@keyframes sw-dim { from { opacity: 0; } }
+.surah-window .surah-pic .tag { inset-inline-end: 62px; top: 17px; }
+.surah-window .surah-name { font-size: 4rem; }
+.sw-text { display: grid; gap: 6px; padding: 18px 22px 24px; }
+.sw-text h2, .sw-text h3, .sw-text p { margin: 0; }
+.sw-text h3 { margin-top: 14px; font-size: .95rem; }
+.sw-text > small { color: var(--copper); font-weight: 700; }
+.sw-text p { color: var(--steel); }
+.sw-text .btn { margin-top: 10px; justify-content: center; text-align: center; }
+.sw-books { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.sw-books a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: inherit; font-weight: 600; text-decoration: none; }
+.sw-books a:hover { background: #f6ece4; border-color: #c69b83; }
+.sw-close { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fffffff0; color: #303240; font-size: 1rem; cursor: pointer; }
+.surah-card.lifted { visibility: hidden; }
+.surah-body .go.start { justify-self: start; margin: -8px; padding: 8px; }
+@media (prefers-reduced-motion: reduce) { .surah-window::backdrop { animation: none; } }

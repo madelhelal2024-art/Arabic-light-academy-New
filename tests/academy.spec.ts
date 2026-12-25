@@ -3356,6 +3356,19 @@ test("Series volume: four books, a free lesson, locked lessons and progress", as
   await expect(visitor.locator(".surah-grid li").nth(0)).toContainText("Free");
   await expect(visitor.locator(".surah-grid li").nth(1)).toContainText("Locked");
   await expect(visitor.locator(".surah-grid li").nth(2)).toContainText("Coming soon");
+  // A card opens into a window; Escape puts it back, "Start" goes straight in.
+  const surahWindow = visitor.locator(".surah-window");
+  await visitor.locator(".surah-grid li").nth(0).locator("h3").click();
+  await expect(surahWindow.getByRole("link", { name: "Start the lesson" })).toHaveAttribute("href", "/library/read/" + free.id);
+  await expect(surahWindow.locator(".sw-close")).toBeInViewport();
+  await visitor.waitForTimeout(600);
+  await visitor.keyboard.press("Escape");
+  await expect(surahWindow).toBeHidden();
+  await expect(visitor.locator(".surah-grid li a").nth(0)).toBeFocused();
+  await visitor.locator(".surah-grid li").nth(2).locator("h3").click();
+  await expect(surahWindow).toBeHidden();
+  await visitor.locator(".surah-grid li").nth(0).locator(".go").click();
+  await expect(visitor).toHaveURL(new RegExp("/library/read/" + free.id + "$"));
   await visitor.goto("/library/read/" + free.id);
   await expect(visitor.frameLocator(".reader-frame iframe").locator("h1")).toHaveText("Free lesson body");
   // The drawer: hidden until opened, the same surah in the other books

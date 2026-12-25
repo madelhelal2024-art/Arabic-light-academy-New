@@ -133,6 +133,11 @@ export function shelfPage(
   if (!v || !shelf) return null;
   const list = lessonsOf(s, v.id, n);
   const name = ar ? shelf.ar : shelf.en;
+  // The surah in each book of the volume, for the card's window.
+  const books = (v.shelves || []).map((x, k) => ({
+    label: ar ? x.ar : x.en,
+    lessons: k === n ? [] : lessonsOf(s, id, k),
+  }));
   return {
     title: name + " · " + v.title,
     description: ((ar ? shelf.aboutAr : shelf.about) || v.body || "").slice(0, 155),
@@ -178,10 +183,50 @@ export function shelfPage(
                 (l.body ? "<small>" + esc(l.body) + "</small>" : "") +
                 (soon
                   ? ""
-                  : '<b class="go">' +
+                  : '<b class="go' + (open ? " start" : "") + '">' +
                     (open ? (ar ? "ابدأ ←" : "Start →") : ar ? "تفاصيل" : "Details") +
                     "</b>") +
                 "</span>";
+              const read = base + "/library/read/";
+              // What the window shows when the card is opened (effects.js).
+              const others = books
+                .map((b) => ({
+                  label: b.label,
+                  same: b.lessons.find(
+                    (y) =>
+                      y.status === "Published" &&
+                      y.position !== undefined &&
+                      y.position === l.position,
+                  ),
+                }))
+                .filter((b) => b.same);
+              const more = soon
+                ? ""
+                : '<template><div class="sw-text"><small>' +
+                  esc([name, v.part].filter(Boolean).join(" · ")) +
+                  '</small><h2 id="surah-window-title">' +
+                  esc(title(l, ar)) +
+                  "</h2>" +
+                  (l.body ? "<p>" + esc(l.body) + "</p>" : "") +
+                  '<a class="btn" href="' + read + esc(l.id) + '">' +
+                  (open
+                    ? ar ? "ابدأ الدرس ←" : "Start the lesson →"
+                    : ar ? "افتح صفحة الدرس ←" : "Open the lesson page →") +
+                  "</a>" +
+                  (others.length
+                    ? "<h3>" + (ar ? "نفس الدرس في" : "This lesson in") + '</h3><ul class="sw-books">' +
+                      others
+                        .map(
+                          (b) =>
+                            '<li><a href="' + read + esc(b.same!.id) + '">' + esc(b.label) +
+                            (canRead(s, user || undefined, b.same!) ? "" : " 🔒") + "</a></li>",
+                        )
+                        .join("") +
+                      "</ul>"
+                    : "") +
+                  '</div><button type="button" class="sw-close" aria-label="' +
+                  (ar ? "إغلاق" : "Close") +
+                  '">✕</button></template>';
               return (
                 '<li class="' +
                 (soon ? "soon" : open ? "open" : "locked") +
@@ -196,6 +241,7 @@ export function shelfPage(
                     pic +
                     text +
                     "</a>") +
+                more +
                 "</li>"
               );
             })
