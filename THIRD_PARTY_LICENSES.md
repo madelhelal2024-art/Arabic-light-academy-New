@@ -19,7 +19,7 @@ Only public landing responses sampled for [Acadify](https://acadify-platform.ver
 | [React Bits](https://github.com/DavidHDev/react-bits) SpotlightCard, adapted in `public/effects.js` | MIT + Commons Clause: may be used in the site, may not be sold as a component | Light on the book cards |
 | [Motion Primitives](https://github.com/ibelick/motion-primitives) Morphing Dialog, the idea rebuilt in `public/effects.js` | MIT | Surah card opening into a window |
 
-## Learner's and parent's dashboard effects
+## Dashboard effects
 | Work | License | Used for |
 |---|---|---|
 | [Motion](https://github.com/motiondivision/motion) 15.0.3 | MIT | The movement itself |

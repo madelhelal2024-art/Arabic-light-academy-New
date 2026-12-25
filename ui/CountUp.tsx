@@ -6,7 +6,8 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 
 const useBefore = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function CountUp({ value }: { value: string | number }) {
+// Staff, who open the page many times a day, get a quicker count.
+export function CountUp({ value, quick }: { value: string | number; quick?: boolean }) {
   const at = useRef<HTMLSpanElement>(null);
   const shown = useRef(0);
   const text = String(value);
@@ -31,7 +32,7 @@ export function CountUp({ value }: { value: string | number }) {
       clearTimeout(late);
       el.style.opacity = "";
       const run = animate(shown.current, to, {
-        duration: 0.9,
+        duration: quick ? 0.45 : 0.9,
         ease: [0.16, 1, 0.3, 1],
         onUpdate: (n) => (el.textContent = n.toFixed(decimals) + unit),
         onComplete: settle,
@@ -43,6 +44,6 @@ export function CountUp({ value }: { value: string | number }) {
       stop();
       if (!over) settle();
     };
-  }, [text]);
+  }, [text, quick]);
   return <span ref={at}>{text}</span>;
 }

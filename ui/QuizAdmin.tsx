@@ -31,6 +31,7 @@ import {
   FileText,
 } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
+import { CountUp } from "./CountUp";
 import { api } from "./api";
 import type { Row, User } from "../lib/domain";
 import {
@@ -2624,15 +2625,21 @@ export function LevelCards({
             </span>
             <span className="lc-figures">
               <span>
-                <b>{quizzes.length}</b>
+                <b>
+                  <CountUp value={quizzes.length} quick />
+                </b>
                 <small>{tx("exams")}</small>
               </span>
               <span>
-                <b>{learners.length}</b>
+                <b>
+                  <CountUp value={learners.length} quick />
+                </b>
                 <small>{tx("learners took them")}</small>
               </span>
               <span>
-                <b>{average == null ? "—" : average + "%"}</b>
+                <b>
+                  <CountUp value={average == null ? "—" : average + "%"} quick />
+                </b>
                 <small>{tx("Average")}</small>
               </span>
             </span>

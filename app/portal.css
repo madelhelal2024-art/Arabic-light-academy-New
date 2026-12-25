@@ -6029,7 +6029,7 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 /* The sign-in pages' soft glow stays inside the screen on phones. */
 .login section { overflow: hidden; }
 
-/* The learner's dashboard in motion (ui/Motion.tsx) */
+/* The dashboards in motion (ui/Motion.tsx) */
 .rise { display: grid; min-width: 0; }
 .learn-filters { position: relative; }
 .learn-filters button { position: relative; }
@@ -6048,3 +6048,17 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .celebrate-card.course b { font-size: 21px; }
 .celebrate-card.course svg { width: 56px; height: 56px; color: #e08a43; }
 .celebrate-card i { position: absolute; z-index: -1; width: 10px; height: 10px; margin: -5px; border-radius: 50%; }
+.profile-tabs { position: relative; }
+.profile-tabs button { position: relative; }
+.profile-tabs .filter-light { background: #fdeedc; }
+.profile-tabs.moving button.active { background: transparent; }
+/* A class card's list and the attendance choices answer at once, softly. */
+.sc-body { animation: sc-open .2s ease-out; }
+.sc-body .sc-list li { animation: sc-open .2s ease-out backwards; }
+.sc-body .sc-list li:nth-child(2) { animation-delay: .03s; }
+.sc-body .sc-list li:nth-child(3) { animation-delay: .06s; }
+.sc-body .sc-list li:nth-child(n + 4) { animation-delay: .09s; }
+@keyframes sc-open { from { opacity: 0; transform: translateY(-6px); } }
+.attendance-choice button { transition: background .18s, color .18s, transform .12s; }
+.attendance-choice button:active:not(:disabled) { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .sc-body, .sc-body .sc-list li { animation: none; } .attendance-choice button { transition: none; } }

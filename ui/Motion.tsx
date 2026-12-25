@@ -1,5 +1,5 @@
 "use client";
-// The learner's dashboard in motion: counting figures, filling progress bars,
+// The dashboards in motion: counting figures, filling progress bars,
 // the filter's sliding light, opening units and a short celebration. Modelled
 // on Animate UI (Counting Number, Progress, Highlight, Particles, Auto Height),
 // built here on Motion. People who ask their device for less motion get the
@@ -45,18 +45,18 @@ export const Rise = ({ at, children }: { at: number; children: ReactNode }) => (
 
 // A row of filters: the light slides from the last choice to the new one,
 // which then keeps its own background.
-export function Filters({ on, children }: { on: string; children: ReactNode }) {
+export function Filters({ on, className = "learn-filters", children }: { on: string; className?: string; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
   const [move, setMove] = useState<any>(null);
   useEffect(() => {
-    const b = row.current?.querySelector<HTMLElement>("button.on");
+    const b = row.current?.querySelector<HTMLElement>("[aria-selected=true]");
     const to = b ? { x: b.offsetLeft, y: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight } : null;
     if (last.current && to && !calm()) setMove({ from: last.current, to, key: on });
     last.current = to;
   }, [on]);
   return (
-    <div className={"learn-filters" + (move ? " moving" : "")} role="tablist" ref={row}>
+    <div className={className + (move ? " moving" : "")} role="tablist" ref={row}>
       {move && (
         <m.span
           key={move.key}

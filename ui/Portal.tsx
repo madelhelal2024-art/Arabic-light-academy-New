@@ -2163,7 +2163,7 @@ export default function Portal({
           </i>
           <span>
             <small>{tx(label)}</small>
-            <strong suppressHydrationWarning>{student || parent ? <CountUp value={v} /> : v}</strong>
+            <strong suppressHydrationWarning>{admin ? v : <CountUp value={v} quick={teacher} />}</strong>
           </span>
           <ArrowUpRight />
         </button>
