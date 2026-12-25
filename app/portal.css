@@ -6062,3 +6062,10 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .attendance-choice button { transition: background .18s, color .18s, transform .12s; }
 .attendance-choice button:active:not(:disabled) { transform: scale(.94); }
 @media (prefers-reduced-motion: reduce) { .sc-body, .sc-body .sc-list li { animation: none; } .attendance-choice button { transition: none; } }
+:is(.rep-tabs, .program-tabs), :is(.rep-tabs, .program-tabs) button { position: relative; }
+.rep-tabs.moving button.on { background: transparent; color: #6b6f7d; }
+.program-tabs.moving button.on { background: transparent; border-color: #e8e9ed; color: var(--ink); }
+.program-tabs.moving button.on .tag { background: #eef0f3; color: var(--muted); }
+.rep-bar span { transform-origin: bottom; animation: rep-grow .45s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes rep-grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .rep-bar span { animation: none; } }

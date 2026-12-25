@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useContext, useEffect, useRef, useState } from "react";
-import { CountUp } from "./CountUp";
+import { CountUp, Figure } from "./CountUp";
 import {
   LayoutDashboard,
   PanelLeft,
@@ -2163,7 +2163,7 @@ export default function Portal({
           </i>
           <span>
             <small>{tx(label)}</small>
-            <strong suppressHydrationWarning>{admin ? v : <CountUp value={v} quick={teacher} />}</strong>
+            <strong suppressHydrationWarning><CountUp value={v} quick={staff} /></strong>
           </span>
           <ArrowUpRight />
         </button>
@@ -3829,7 +3829,9 @@ function AdminFigures({ f, go }: { f: any; go: (page: string) => void }) {
         {tiles.map(([k, v, sub, dest]) => (
           <button key={k} onClick={() => go(dest)}>
             <small>{tx(k)}</small>
-            <strong dir="ltr">{v}</strong>
+            <strong dir="ltr">
+              <Figure>{v}</Figure>
+            </strong>
             <span>{sub}</span>
           </button>
         ))}

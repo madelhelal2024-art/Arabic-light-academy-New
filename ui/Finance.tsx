@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Users, Wallet, Link2, Plus, Pencil, Copy, X } from "lucide-react";
 import { tx } from "./i18n";
+import { Figure } from "./CountUp";
 import { available, payoutMinimum, type Row } from "../lib/domain";
 // The balance rule from the server, on the rows this person can see.
 const balance = (rows: Row[], id: string, currency: string) =>
@@ -44,7 +45,9 @@ function Kpis({ items }: { items: [string, React.ReactNode, string?][] }) {
       {items.map(([label, value, tone]) => (
         <div className={"kpi " + (tone || "")} key={label}>
           <small>{tx(label)}</small>
-          <b>{value}</b>
+          <b>
+            <Figure>{value}</Figure>
+          </b>
         </div>
       ))}
     </div>
