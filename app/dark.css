@@ -668,4 +668,7 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .celebrate-card.course{border-color:#5a4531;color:#e18b66}
 :where(html[data-theme="dark"]) .celebrate-card.course svg{color:#efceb4}
 :where(html[data-theme="dark"]) .profile-tabs .filter-light{background:#2b2115}
+:where(html[data-theme="dark"]) .rep-tabs.moving button.on{color:#b4b6be}
+:where(html[data-theme="dark"]) .program-tabs.moving button.on{border-color:#333641}
+:where(html[data-theme="dark"]) .program-tabs.moving button.on .tag{background:#191d23}
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */

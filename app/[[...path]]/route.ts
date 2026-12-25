@@ -14,7 +14,7 @@ import {
   promoPopup,
   brandStyle,
   settingsStyle,
-  socialRow,
+  socialRow, installButton,
   themeDefault,
   maintenancePage,
   analyticsTags,
@@ -558,7 +558,8 @@ export async function GET(
       // Canonical, hreflang, sharing cards, icons and the JSON-LD graph.
       .replace("</head>", (_m: string, _at: number, whole: string) => seo(page!, whole) + brandStyle(state, lang) + settingsStyle(settings) + analyticsTags({ ga: secret("GA_ID"), pixel: secret("PIXEL_ID"), adsense: secret("ADSENSE_ID") }, nonce) + "</head>")
       // The footer's social links and the help button's WhatsApp number.
-      .replace('<div class="copyright">', () => socialRow(settings, lang) + '<div class="copyright">')
+      .replace('<div class="copyright">', () => socialRow(settings, lang) + installButton(lang) + '<div class="copyright">')
+      .replace(/(<nav\b[^>]*\bid="nav"[^>]*>[\s\S]*?)<\/nav>/, (_: string, menu: string) => menu + installButton(lang) + "</nav>")
       .replace(/<body\b/, () => '<body data-wa="' + (settings?.whatsapp || "") + '"')
       // The offer popup (?promo=1 shows it at once to an administrator).
       // (Before the page's scripts, which look for it when they run.)

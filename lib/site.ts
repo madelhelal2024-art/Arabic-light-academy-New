@@ -408,6 +408,7 @@ export function slugify(val: unknown) {
     /^[a-z][a-z0-9-]*$/.test(v) &&
       ![
         "login",
+        "start",
         "lms",
         "api",
         "ar",
@@ -1064,7 +1065,7 @@ export function render(
       ? '<meta name="google-adsense-account" content="' + adsenseClient() + '">'
       : "") +
     '<script>' + THEME_BOOT + '</script>' +
-    ["/v18/site.css", "/website.css", "/dark-site.css"]
+    ["/v18/site.css", "/website.css", "/dark-site.css", "/install.css"]
       .map((f) => '<link rel="stylesheet" href="' + f + ASSET_V + '">')
       .join("") +
     '</head><body data-editor="' +
@@ -1085,7 +1086,7 @@ export function render(
     "</section></main>" +
     footer +
     '<script src="/website.js' + ASSET_V + '"></script>' +
-    (editing ? "" : '<script src="/web-vitals.js' + ASSET_V + '" defer></script><script src="/assistant.js' + ASSET_V + '" defer></script>') +
+    (editing ? "" : '<script src="/install.js' + ASSET_V + '" defer></script><script src="/web-vitals.js' + ASSET_V + '" defer></script><script src="/assistant.js' + ASSET_V + '" defer></script>') +
     // The home title's entrance (GSAP), used by motion.js.
     (!editing && detail.slug === "home"
       ? '<script src="/gsap/gsap.min.js' + ASSET_V + '"></script><script src="/gsap/SplitText.min.js' + ASSET_V + '"></script>'
@@ -1250,6 +1251,10 @@ export function socialRow(st: SiteSettings | undefined, lang: Locale) {
     "</nav>"
   );
 }
+// "Install the app", in the small-screen menu and the footer. Hidden until
+// public/install.js finds that this device can install it.
+export const installButton = (lang: Locale) =>
+  '<button type="button" class="install-btn" data-install hidden>' + (lang === "ar" ? "ثبّت التطبيق" : "Install the app") + "</button>";
 // The visitors' default mode when they have not chosen one.
 export function themeDefault(html: string, st?: SiteSettings) {
   if (!st || st.mode === "device" || !st.mode) return html;

@@ -31,7 +31,8 @@ import {
   FileText,
 } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
-import { CountUp } from "./CountUp";
+import { CountUp, Figure } from "./CountUp";
+import { Filters, Motion } from "./Motion";
 import { api } from "./api";
 import type { Row, User } from "../lib/domain";
 import {
@@ -91,7 +92,9 @@ function Kpi({
     <div className={"kpi tone-" + tone}>
       <span>
         <small>{tx(label)}</small>
-        <b>{value}</b>
+        <b>
+          <Figure>{value}</Figure>
+        </b>
         {note && <em>{note}</em>}
       </span>
       <i>
@@ -1795,7 +1798,8 @@ function ResultsBoard({
         <h3>{tx("Results by program and level")}</h3>
         <small>{tx("Open a level to see each learner's answers.")}</small>
       </div>
-      <div className="program-tabs" role="tablist">
+      <Motion>
+      <Filters on={active} className="program-tabs">
         {programs.map((p) => {
           const n = attempts.filter((a) => programOf(a) === p).length;
           return (
@@ -1813,7 +1817,8 @@ function ResultsBoard({
             </button>
           );
         })}
-      </div>
+      </Filters>
+      </Motion>
       <div className="level-cards">
         {levels.map((l) => {
           const s = summary(inProgram.filter((a) => levelOf(a) === l));

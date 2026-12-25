@@ -6,6 +6,7 @@
 import { CalendarDays, CheckCircle2, XCircle, Clock3, FileBadge, FileDown, Presentation, Video, GraduationCap, Star } from "lucide-react";
 import type { Row } from "../lib/domain";
 import { activeLocale, tx } from "./i18n";
+import { classesAttended } from "../lib/attendance";
 import { courseProgress } from "./Learn";
 import { CountUp } from "./CountUp";
 import { Fill, Motion, Rise } from "./Motion";
@@ -27,6 +28,8 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
   const upcoming = sessions.filter((s) => s.status === "Scheduled" && Date.parse(s.end || s.start!) > now).sort((a, b) => a.start!.localeCompare(b.start!));
   const marks = rows.filter((r) => r.kind === "attendance" && r.student === child && !r.archived).sort((a, b) => b.created.localeCompare(a.created));
   const present = marks.filter((r) => r.status === "Present");
+  // With the classes since moved to the archive, as the dashboard counts them.
+  const attended = classesAttended(rows, child);
   const absent = marks.filter((r) => r.status === "Absent");
   const hoursOf = (r: Row) => {
     const s = rows.find((x) => x.id === r.ref);
@@ -46,7 +49,7 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
   const level = (c: Row) => [tx(c.program || ""), c.level ? tx(c.level) : ""].filter(Boolean).join(" · ");
   const download = () =>
     pdf("report-" + name.replace(/\s+/g, "-") + "-" + new Date().toISOString().slice(0, 10), tx("Learner report") + " · " + name, tx("Up to") + " " + day(new Date().toISOString()), [
-      { heading: tx("Summary"), head: [tx("Classes attended"), tx("Absences"), tx("Hours attended"), tx("Remaining hours"), tx("Average mark"), tx("Certificates")], rows: [[present.length, absent.length, attendedHours.toFixed(1), remaining.toFixed(1), average == null ? "—" : average + "%", certs.length]] },
+      { heading: tx("Summary"), head: [tx("Classes attended"), tx("Absences"), tx("Hours attended"), tx("Remaining hours"), tx("Average mark"), tx("Certificates")], rows: [[attended, absent.length, attendedHours.toFixed(1), remaining.toFixed(1), average == null ? "—" : average + "%", certs.length]] },
       { heading: tx("Levels and progress"), head: [tx("Course"), tx("Level"), tx("Progress"), tx("Status")], rows: progress.map(({ c, p }) => [c.title, level(c), p.pct + "%", tx(p.state)]) },
       { heading: tx("Upcoming classes"), head: [tx("When"), tx("Class")], rows: upcoming.slice(0, 15).map((s) => [when(s.start), s.title]) },
       { heading: tx("Attendance"), head: [tx("Date"), tx("Class"), tx("Status")], rows: marks.slice(0, 40).map((m) => [day(rows.find((x) => x.id === m.ref)?.start || m.created), m.title, tx(m.status)]) },
@@ -82,7 +85,7 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
         </button>
       </header>
       <div className="cr-tiles">
-        {tile("Classes attended", present.length, CheckCircle2, "good")}
+        {tile("Classes attended", attended, CheckCircle2, "good")}
         {tile("Absences", absent.length, XCircle, absent.length ? "warn" : "")}
         {tile("Hours attended", attendedHours.toFixed(1), Clock3)}
         {tile("Remaining hours", remaining.toFixed(1), Clock3)}

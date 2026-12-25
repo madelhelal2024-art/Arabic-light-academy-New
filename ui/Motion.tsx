@@ -44,7 +44,8 @@ export const Rise = ({ at, children }: { at: number; children: ReactNode }) => (
 );
 
 // A row of filters: the light slides from the last choice to the new one,
-// which then keeps its own background.
+// which then keeps its own background. It stays inside the row, so a screen
+// that is turned or resized meanwhile gets no sideways scroll.
 export function Filters({ on, className = "learn-filters", children }: { on: string; className?: string; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
@@ -58,15 +59,16 @@ export function Filters({ on, className = "learn-filters", children }: { on: str
   return (
     <div className={className + (move ? " moving" : "")} role="tablist" ref={row}>
       {move && (
-        <m.span
-          key={move.key}
-          className="filter-light"
-          aria-hidden
-          initial={move.from}
-          animate={move.to}
-          transition={{ type: "spring", stiffness: 380, damping: 34 }}
-          onAnimationComplete={() => setMove(null)}
-        />
+        <span className="filter-lights" aria-hidden>
+          <m.span
+            key={move.key}
+            className="filter-light"
+            initial={move.from}
+            animate={move.to}
+            transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            onAnimationComplete={() => setMove(null)}
+          />
+        </span>
       )}
       {children}
     </div>

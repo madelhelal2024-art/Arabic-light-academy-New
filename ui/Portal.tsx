@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useContext, useEffect, useRef, useState } from "react";
-import { CountUp } from "./CountUp";
+import { CountUp, Figure } from "./CountUp";
 import {
   LayoutDashboard,
   PanelLeft,
@@ -53,6 +53,7 @@ import {
   type Role,
 } from "../lib/domain";
 import { api, skipping } from "./api";
+import Install from "./Install";
 import Needs, { Heavy } from "./Needs";
 import dynamic from "next/dynamic";
 // Small, and empty for many people: loaded with the page so nothing moves.
@@ -2163,7 +2164,7 @@ export default function Portal({
           </i>
           <span>
             <small>{tx(label)}</small>
-            <strong suppressHydrationWarning>{admin ? v : <CountUp value={v} quick={teacher} />}</strong>
+            <strong suppressHydrationWarning><CountUp value={v} quick={staff} /></strong>
           </span>
           <ArrowUpRight />
         </button>
@@ -2255,6 +2256,7 @@ export default function Portal({
           <button onClick={() => go(staff ? "Reports" : "Progress")}>
             <BarChart3 /> {staff ? tx("Reports") : tx("Progress")}
           </button>
+          <Install lang={lang === "ar" ? "ar" : "en"} />
         </div>
       </section>
       {metrics}
@@ -3829,7 +3831,9 @@ function AdminFigures({ f, go }: { f: any; go: (page: string) => void }) {
         {tiles.map(([k, v, sub, dest]) => (
           <button key={k} onClick={() => go(dest)}>
             <small>{tx(k)}</small>
-            <strong dir="ltr">{v}</strong>
+            <strong dir="ltr">
+              <Figure>{v}</Figure>
+            </strong>
             <span>{sub}</span>
           </button>
         ))}

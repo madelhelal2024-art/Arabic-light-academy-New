@@ -32,6 +32,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { tx } from "./i18n";
+import { Figure } from "./CountUp";
 import { api } from "./api";
 import type { Row, User } from "../lib/domain";
 import { organize } from "./CourseBuilder";
@@ -173,7 +174,9 @@ function Stat({
     <div className={"kpi tone-" + tone}>
       <span>
         <small>{tx(label)}</small>
-        <b>{value}</b>
+        <b>
+            <Figure>{value}</Figure>
+          </b>
         {note && <em>{note}</em>}
       </span>
       <i>

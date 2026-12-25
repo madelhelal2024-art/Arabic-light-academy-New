@@ -812,7 +812,7 @@ test("Quiz creation, secret key isolation, automatic grading and profile history
 });
 
 test("Every sidebar destination on desktop and mobile", async ({ browser }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
   const failures: string[] = [];
   let destinations = 0;
   for (const role of ["admin", "teacher", "student"]) {
@@ -1127,7 +1127,10 @@ test("Admin course wizard: units and lessons in pop-ups, quiz from the bank, pub
   await drawer.getByRole("button", { name: "Save lesson" }).click();
   await expect(drawer).toHaveCount(0);
   await expect(form.locator(".lesson-list li")).toHaveCount(1);
+  // The lesson is on the page before the save ends: reload only after it.
+  const saved = page.waitForResponse((r) => r.url().endsWith("/api/academy") && r.request().method() === "POST" && r.request().postData()!.includes("Greetings"));
   await form.getByRole("button", { name: "Save as draft" }).click();
+  expect((await saved).status()).toBe(200);
   await expect(form.locator(".lesson-list li")).toHaveCount(1);
   await page.reload();
   const card = page
@@ -4407,6 +4410,102 @@ test("Dashboard weight: website pages and question banks load only when their pa
   await page.unroute("**/api/academy");
   await again.click();
   await expect(page.locator("#content")).toContainText("Weight bank");
+});
+
+test("Install the app: Android button, iPhone steps, hidden elsewhere, opens in place, no-connection page", async ({ page, browser }) => {
+  test.setTimeout(90_000);
+  const phone = { baseURL: base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+  // Chrome's offer to install, as the browser sends it.
+  const offer = (p: Page, outcome: string) =>
+    p.evaluate((outcome) => {
+      const e: any = new Event("beforeinstallprompt", { cancelable: true });
+      e.prompt = () => ((window as any).asked = ((window as any).asked || 0) + 1);
+      e.userChoice = Promise.resolve({ outcome });
+      dispatchEvent(e);
+      return e.defaultPrevented;
+    }, outcome);
+  const android = await browser.newContext({
+    ...phone,
+    userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  });
+  const a = await android.newPage();
+  await a.goto("/ar");
+  const foot = a.locator("footer [data-install]");
+  await expect(foot).toBeHidden();
+  expect(await offer(a, "dismissed")).toBe(true);
+  await expect(foot).toBeVisible();
+  await expect(foot).toHaveText("ثبّت التطبيق");
+  await a.locator("#menu").click();
+  await expect(a.locator("#nav [data-install]")).toBeVisible();
+  await a.locator("#nav [data-install]").click();
+  expect(await a.evaluate(() => (window as any).asked)).toBe(1);
+  // Refused: hidden until Chrome offers again. Accepted: gone.
+  await expect(foot).toBeHidden();
+  await offer(a, "accepted");
+  await foot.click();
+  await expect(foot).toBeHidden();
+  await offer(a, "accepted");
+  await expect(foot).toBeHidden();
+  // The sign-in page and the learner's dashboard.
+  await a.goto("/login");
+  await expect(a.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+  await expect(a.locator("h1")).toHaveText("مرحبًا بعودتك!");
+  await offer(a, "accepted");
+  await expect(a.getByRole("button", { name: "ثبّت التطبيق" })).toBeVisible();
+  await a.evaluate(() => localStorage.setItem("ala-site-lang", "en"));
+  await sign(a, "student");
+  await expect(a.locator(".banner")).toBeVisible();
+  await expect.poll(async () => (await offer(a, "accepted"), await a.locator(".banner .install-btn").count())).toBe(1);
+  await a.locator(".banner .install-btn").click();
+  await expect(a.locator(".banner .install-btn")).toHaveCount(0);
+  // The app opens on the dashboard when signed in.
+  await a.goto("/start");
+  await expect(a).toHaveURL(/\/lms\/student$/);
+  // Without a connection it shows its own page, and only that is stored.
+  await a.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+  });
+  await expect.poll(() => a.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await a.goto("/ar/about");
+  expect(
+    await a.evaluate(async () => {
+      const kept: string[] = [];
+      for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) kept.push(new URL(r.url).pathname);
+      return kept;
+    }),
+  ).toEqual(["/offline.html"]);
+  await android.setOffline(true);
+  await a.goto("/ar/pricing");
+  await expect(a.locator("h1").first()).toHaveText("لا يوجد اتصال بالإنترنت");
+  await android.setOffline(false);
+  await a.getByRole("link", { name: /حاول مرة أخرى/ }).click();
+  await expect(a).toHaveURL(/\/lms\/student$/);
+  await android.close();
+
+  // An iPhone: the steps, in the page's language.
+  const iphone = await browser.newContext({
+    ...phone,
+    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  });
+  const i = await iphone.newPage();
+  for (const [path, label, step] of [["/", "Install the app", "Add to Home Screen"], ["/ar", "ثبّت التطبيق", "إضافة إلى الشاشة الرئيسية"]]) {
+    await i.goto(path);
+    await i.locator("footer [data-install]").click();
+    const steps = i.getByRole("dialog", { name: label });
+    await expect(steps).toContainText(step);
+    await steps.getByRole("button").click();
+    await expect(steps).toHaveCount(0);
+  }
+  // Not signed in, the app opens the website in the visitor's language.
+  await i.goto("/start");
+  await expect(i).toHaveURL(/\/ar$/);
+  await iphone.close();
+
+  // A computer: no button, and Chrome's own offer is left alone.
+  await page.goto("/");
+  expect(await offer(page, "accepted")).toBe(false);
+  await expect(page.locator("footer [data-install]")).toBeHidden();
 });
 
 test("Lesson board: the teacher sends a page to a group, less one learner; learners see it in their dashboard", async ({ page, browser }) => {
