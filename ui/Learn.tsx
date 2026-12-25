@@ -646,7 +646,7 @@ function Embedded({ src, title, locked, more = [] }: { src: string; title: strin
           {more.map((m, i) => (
             <div className={"embed-slot " + (m.audio ? "audio" : "doc")} key={i}>
               {locked && /^https:\/\/drive\.google\.com\//.test(m.url) && <span className="embed-shield" aria-hidden />}
-              <iframe key={n} src={m.url} title={title + " " + (i + 2)} allow={m.audio ? "autoplay; encrypted-media" : "fullscreen"} allowFullScreen={!m.audio} sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-forms" />
+              <iframe key={n} src={m.url} title={`${title} ${i + 2}`} allow={m.audio ? "autoplay; encrypted-media" : "fullscreen"} allowFullScreen={!m.audio} sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-forms" />
             </div>
           ))}
         </div>

@@ -517,7 +517,7 @@ function TeacherFile({
               <table className="pay-table">
                 <thead>
                   <tr>
-                    <th></th>
+                    <th aria-label={tx("Count this class")} />
                     <th>{tx("Date")}</th>
                     <th>{tx("Course")}</th>
                     <th>{tx("Minutes")}</th>
@@ -590,7 +590,7 @@ function TeacherFile({
                   <th>{tx("Hours")}</th>
                   <th>{tx("Amount")}</th>
                   <th>{tx("Status")}</th>
-                  <th></th>
+                  <th aria-label={tx("Actions")} />
                 </tr>
               </thead>
               <tbody>

@@ -1819,6 +1819,7 @@ test("Website and platform: course catalogue, sign-up, free and paid enrolment",
     "المكتبة",
     "المدونة",
     "الأسعار",
+    "احجز حصة",
     "تواصل معنا",
   ]);
   await expect(nav.locator(":scope > details > summary")).toHaveText([
@@ -4287,6 +4288,41 @@ test("Lesson board: a PDF becomes board pages to write on; pictures are the acad
   expect(asked).toContain("google.com/search?tbm=isch&q=%D9%82%D8%B7%D8%A9");
   await page.getByRole("button", { name: "إزالة الصورة من الصفحة" }).click();
   await expect(page.locator(".bd-bgimg")).toHaveCount(0);
+});
+
+test("A dashboard page opened in its own tab never shows the Dashboard first; Book a Class is in the site's menu", async ({ page }) => {
+  await sign(page, "admin");
+  const info = await (await page.request.get("/api/academy")).json();
+  const teacher = info.users.find((u: any) => u.email === "teacher@academy.test");
+  const tab = await page.context().newPage();
+  // Slow scripts, as on a slow connection, so a wrong first page would be seen.
+  await tab.route(/\/_next\/static\/.*\.js/, async (r) => {
+    await new Promise((ok) => setTimeout(ok, 700));
+    await r.continue();
+  });
+  await tab.addInitScript(() => {
+    const seen = ((window as any).seen = [] as string[]);
+    const look = () => {
+      const h = document.querySelector<HTMLElement>("#content h1");
+      if (h && getComputedStyle(h).visibility === "visible" && !seen.includes(h.innerText)) seen.push(h.innerText);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await tab.goto("/lms/admin#person/" + teacher.id);
+  await expect(tab.locator("#content")).toContainText("teacher@academy.test");
+  expect(await tab.locator("html").getAttribute("data-opening")).toBeNull();
+  expect(await tab.evaluate(() => (window as any).seen)).toEqual(["Person file"]);
+  // The Dashboard itself still shows at once.
+  await tab.goto("/lms/admin");
+  await expect(tab.locator("#content h1")).toHaveText("Dashboard");
+
+  for (const [home, label, to] of [["/", "Book a Class", "/book-class"], ["/ar", "احجز حصة", "/ar/book-class"]]) {
+    await tab.goto(home);
+    await tab.locator("#nav").getByRole("link", { name: label, exact: true }).click();
+    await expect(tab).toHaveURL(new RegExp(to + "$"));
+    await expect(tab.locator("#nav [aria-current=page]")).toHaveText(label);
+  }
 });
 
 test("Lesson board: the teacher sends a page to a group, less one learner; learners see it in their dashboard", async ({ page, browser }) => {

@@ -1087,7 +1087,7 @@ export function LessonsManager({
   send: Send;
   openCourse: (c: Row) => void;
 }) {
-  const courses = rows.filter((r) => r.kind === "course");
+  const courses = useMemo(() => rows.filter((r) => r.kind === "course"), [rows]);
   const all = useMemo(
     () =>
       courses.flatMap((c) =>
@@ -1095,7 +1095,7 @@ export function LessonsManager({
           u.lessons.map((l, li) => ({ c, u, ui, l, li })),
         ),
       ),
-    [rows],
+    [courses, rows],
   );
   const quizzes = rows.filter((r) => r.kind === "quiz" && r.ref);
   const [query, search] = useState("");
@@ -1521,7 +1521,7 @@ function Roster({
               <th>{tx("Email")}</th>
               <th>{tx("Enrolled")}</th>
               <th>{tx("Progress")}</th>
-              <th />
+              <th aria-label={tx("Actions")} />
             </tr>
           </thead>
           <tbody>

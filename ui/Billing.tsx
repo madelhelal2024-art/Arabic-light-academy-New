@@ -174,7 +174,7 @@ export function Payments({
                   <th>{tx("Method")}</th>
                   <th>{tx("Date")}</th>
                   <th>{tx("Status")}</th>
-                  <th></th>
+                  <th aria-label={tx("Actions")} />
                 </tr>
               </thead>
               <tbody>
@@ -321,7 +321,7 @@ function PaymentForm({ users, busy, send, done }: { users: Person[]; busy: boole
           <input list="pay-levels" value={f.level} onChange={up("level")} placeholder={tx("e.g. Level 2")} />
           <datalist id="pay-levels">
             {LEVELS.map((x) => (
-              <option key={x} value={x} />
+              <option key={x} value={x} label={x} />
             ))}
           </datalist>
         </label>

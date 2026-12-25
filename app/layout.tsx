@@ -1,6 +1,6 @@
 import "./portal.css";
 import "./dark.css";
-import { THEME_BOOT } from "../lib/theme";
+import { OPENING_BOOT, THEME_BOOT } from "../lib/theme";
 import Vitals from "../ui/Vitals";
 import { cookies, headers } from "next/headers";
 export const metadata = {
@@ -19,7 +19,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     // The theme script sets data-theme before React loads, hence the warning off.
     <html lang={ar ? "ar" : "en"} suppressHydrationWarning>
       <head>
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT + ";" + OPENING_BOOT }} />
       </head>
       <body>
         <Vitals />

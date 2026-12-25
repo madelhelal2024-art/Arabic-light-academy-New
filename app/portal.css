@@ -5073,6 +5073,16 @@ table.attempts td {
 .page-loading { min-height: 320px; display: grid; place-items: center; }
 .page-loading .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--accent); animation: page-spin .8s linear infinite; }
 @keyframes page-spin { to { transform: rotate(360deg); } }
+/* A tab opened on a page other than the Dashboard (lib/theme.ts, OPENING_BOOT):
+   a loading sign until that page is ready. If the scripts never start, the
+   server's page shows after ten seconds. */
+@keyframes opening-over { to { visibility: visible; } }
+@keyframes opening-gone { to { visibility: hidden; } }
+html[data-opening] #content { position: relative; min-height: 60vh; }
+html[data-opening] #content > * { visibility: hidden; animation: opening-over 0s 10s forwards; }
+html[data-opening] #content::before { content: ""; position: absolute; top: 140px; inset-inline: 0; margin-inline: auto; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--accent); animation: page-spin .8s linear infinite, opening-gone 0s 10s forwards; }
+html[data-opening] .sidebar nav > button.active,
+html[data-opening] .sidebar nav > button.active svg { background: none; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .page-loading .spinner { animation-duration: 2.4s; } }
 
 /* A person's file (administrators) */

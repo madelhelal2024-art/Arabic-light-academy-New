@@ -36,6 +36,7 @@ export default function MenuEditor({ rows, update }: { rows: Row[]; update: (d: 
   const key = JSON.stringify(siteMenu(layout));
   useEffect(() => {
     if (!touched) setItems(start());
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- only when the saved menu changes, never over edits here
   }, [key]);
   const set = (list: MenuItem[]) => {
     touch(true);

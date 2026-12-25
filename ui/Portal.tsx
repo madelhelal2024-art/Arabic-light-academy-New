@@ -664,6 +664,7 @@ function Form({
       document.removeEventListener("contextmenu", onMenu);
       document.removeEventListener("fullscreenchange", onScreen);
     };
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- the rules belong to the proctor record; listening again on every data refresh is not needed
   }, [proctor?.id, agreed]);
   useEffect(() => {
     // Too many warnings end the attempt: it is submitted as it stands.
@@ -676,6 +677,7 @@ function Form({
       formRef.current.noValidate = true;
       formRef.current.requestSubmit();
     }
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- checked once for each new warning, so the attempt is submitted once
   }, [warnings]);
   useEffect(
     () => () => {
@@ -1562,6 +1564,7 @@ export default function Portal({
       live = false;
       clearTimeout(t);
     };
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- pagedKey stands for the list, the search and the status
   }, [pagedMode, pagedKey]);
   // The administrator's dashboard figures, computed on the server.
   const [figures, setFigures] = useState<any>(null);
@@ -1636,6 +1639,10 @@ export default function Portal({
     const later = setTimeout(() => (document.title = name), 300);
     return () => clearTimeout(later);
   }, [page]);
+  // The page the address names is drawn now: take the loading sign away.
+  useEffect(() => {
+    if (loaded) document.documentElement.removeAttribute("data-opening");
+  }, [loaded]);
   useEffect(() => {
     mount(true);
     function route() {

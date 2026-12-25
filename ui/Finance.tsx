@@ -719,7 +719,7 @@ export function Affiliates({ rows, busy, send }: Props) {
                   <th>{tx("Clicks")}</th>
                   <th>{tx("Sales")}</th>
                   <th>{tx("Status")}</th>
-                  <th />
+                  <th aria-label={tx("Actions")} />
                 </tr>
               </thead>
               <tbody>

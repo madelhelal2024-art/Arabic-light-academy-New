@@ -141,6 +141,7 @@ const initialMenu = [
   ["Library", "المكتبة", "/library"],
   ["Blog", "المدونة", "/blog"],
   ["Pricing", "الأسعار", "/pricing"],
+  ["Book a Class", "احجز حصة", "/book-class"],
   ["Contact Us", "تواصل معنا", "/contact"],
 ];
 // Menus saved before the order changed follow the new default; a menu the

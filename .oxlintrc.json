@@ -30,8 +30,8 @@
     "jsx-a11y/no-noninteractive-tabindex": "off",
     "jsx-a11y/no-noninteractive-element-to-interactive-role": "off",
     "jsx-a11y/interactive-supports-focus": "off",
-    "jsx-a11y/control-has-associated-label": "warn",
-    "jsx-a11y/label-has-associated-control": "warn",
+    "jsx-a11y/control-has-associated-label": ["warn", { "depth": 6 }],
+    "jsx-a11y/label-has-associated-control": ["warn", { "depth": 6 }],
     "jsx-a11y/role-has-required-aria-props": "warn",
     "jsx-a11y/iframe-has-title": "warn"
   },

@@ -102,6 +102,7 @@ export default function Builder({ rows, update, posts }: Props) {
       window.removeEventListener("beforeunload", unload);
     };
   }, [changed]);
+  const pageOpen = !!p;
   useEffect(() => {
     if (!canvas.current) return;
     const el = canvas.current;
@@ -110,7 +111,7 @@ export default function Builder({ rows, update, posts }: Props) {
     );
     ro.observe(el);
     return () => ro.disconnect();
-  }, [width, !!p, full]);
+  }, [width, pageOpen, full]);
   function open(k: string, newPage?: Page) {
     let row = latest(k);
     const opened = newPage || row?.page || initialPage(k);

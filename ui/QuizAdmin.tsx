@@ -1859,7 +1859,7 @@ function ResultsBoard({
                 <th>{tx("Score")}</th>
                 <th>{tx("Status")}</th>
                 <th>{tx("Date")}</th>
-                <th></th>
+                <th aria-label={tx("Actions")} />
               </tr>
             </thead>
             <tbody>
@@ -2092,7 +2092,7 @@ export function ProctoringManager({
                 <th>{tx("Warnings allowed")}</th>
                 <th>{tx("Violations")}</th>
                 <th>{tx("Status")}</th>
-                <th />
+                <th aria-label={tx("Actions")} />
               </tr>
             </thead>
             <tbody>
