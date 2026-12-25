@@ -861,17 +861,27 @@ export function catalog(s: State, u: User): Row[] {
 }
 // Administrator view without the paged kinds. Quizzes carry `answered` so
 // the portal still knows which ones can no longer be edited.
-export function compactView(s: State, u: User) {
+// Large records an administrator's dashboard asks for only when a page that
+// uses them opens: the website's pages with their versions, and the question
+// banks. A request names the groups it does not hold yet ("skip").
+export const heavyKinds: Record<string, string[]> = {
+  site: ["publication", "draft", "revision", "removed"],
+  banks: ["bank"],
+};
+export function compactView(s: State, u: User, skip: string[] = []) {
   const v = view(s, u);
   if (u.role === "student") return { ...v, rows: [...v.rows, ...catalog(s, u)] };
   if (u.role !== "admin") return v;
   const answered = new Set(
     s.rows.filter((r) => r.kind === "submission").map((r) => r.ref),
   );
+  const skipped = Object.keys(heavyKinds).filter((g) => skip.includes(g)),
+    left = [...pagedKinds, ...skipped.flatMap((g) => heavyKinds[g])];
   return {
     ...v,
+    skipped,
     rows: v.rows
-      .filter((r) => !pagedKinds.includes(r.kind))
+      .filter((r) => !left.includes(r.kind))
       .map((r) =>
         r.kind === "quiz" && answered.has(r.id) ? { ...r, answered: true } : r,
       ),

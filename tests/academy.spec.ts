@@ -4340,6 +4340,54 @@ test("A dashboard page opened in its own tab never shows the Dashboard first; Bo
   }
 });
 
+test("Dashboard weight: website pages and question banks load only when their pages open", async ({ page }) => {
+  await sign(page, "admin");
+  const body = "WEIGHT-" + Date.now();
+  await act(page, {
+    action: "saveBank",
+    title: "Weight bank",
+    program: "Arabic Language",
+    items: [{ type: "truefalse", prompt: body, correct: 0 }],
+  });
+  const all = await (await page.request.get("/api/academy")).json();
+  expect(all.rows.some((r: any) => r.kind === "bank" && r.title === "Weight bank")).toBe(true);
+  // The page itself carries neither the bank nor the website's pages.
+  const html = await (await page.request.get("/lms/admin")).text();
+  expect(html).not.toContain(body);
+  const asked: { skip: string; kinds: string[] }[] = [];
+  page.on("response", async (r) => {
+    if (!r.url().endsWith("/api/academy")) return;
+    const skip = r.request().headers()["x-skip"] || "";
+    const data = await r.json().catch(() => ({}));
+    if (data.skipped) asked.push({ skip, kinds: data.rows.map((x: any) => x.kind) });
+  });
+  await page.goto("/lms/admin#Question%20bank");
+  await expect(page.locator("#content")).toContainText("Weight bank");
+  await expect.poll(() => asked.length).toBe(1);
+  expect(asked[0].skip).toBe("site");
+  expect(asked[0].kinds).toContain("bank");
+  // The website editor asks for the pages, once, and keeps the banks.
+  await page.evaluate(() => void (location.hash = encodeURIComponent("Website Studio")));
+  await expect(page.locator("#content h2").first()).toHaveText("Website Studio");
+  await expect.poll(() => asked.length).toBe(2);
+  expect(asked[1].skip).toBe("");
+  await page.evaluate(() => void (location.hash = encodeURIComponent("Question bank")));
+  await expect(page.locator("#content")).toContainText("Weight bank");
+  await page.waitForTimeout(500);
+  expect(asked.length).toBe(2);
+  // A failed load says so and can be tried again.
+  await page.goto("/lms/admin");
+  // Its figures are loaded by the page's script: it is ready to follow links.
+  await expect(page.locator("#content")).toContainText("Quick figures");
+  await page.route("**/api/academy", (r) => (r.request().method() === "GET" ? r.abort() : r.continue()));
+  await page.evaluate(() => void (location.hash = encodeURIComponent("Question bank")));
+  const again = page.locator("#content").getByRole("button", { name: "Try again" });
+  await expect(again).toBeVisible();
+  await page.unroute("**/api/academy");
+  await again.click();
+  await expect(page.locator("#content")).toContainText("Weight bank");
+});
+
 test("Lesson board: the teacher sends a page to a group, less one learner; learners see it in their dashboard", async ({ page, browser }) => {
   test.setTimeout(120_000);
   const { randomBytes } = await import("node:crypto");

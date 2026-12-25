@@ -45,12 +45,14 @@ import {
 } from "lucide-react";
 import {
   pagedKinds,
+  heavyKinds,
   programs,
   type User,
   type Row,
   type Role,
 } from "../lib/domain";
-import { api } from "./api";
+import { api, skipping } from "./api";
+import Needs, { Heavy } from "./Needs";
 import dynamic from "next/dynamic";
 // Small, and empty for many people: loaded with the page so nothing moves.
 import ReadingResults from "./ReadingResults";
@@ -158,6 +160,8 @@ type Data = {
   me: Omit<User, "epoch">;
   version: number;
   blocked: string[];
+  // Groups of large records not loaded yet (administrators).
+  skipped?: string[];
 };
 type Section = [string, any, string[]];
 // Where a notice leads: the page it is about, from its kind of title (so
@@ -1229,7 +1233,7 @@ export default function Portal({
   }, []);
   setActiveLang(lang);
   const tr = (text: string) => translate(lang, text);
-  const [d, update] = useState(initial),
+  const [d, setData] = useState(initial),
     [page, setPage] = useState(
       open.startsWith("person/") ? "Person file" : open.startsWith("class/") ? "Class file" : "Dashboard",
     ),
@@ -1267,6 +1271,36 @@ export default function Portal({
       total: number;
     }>({ key: "", rows: [], total: 0 }),
     [personRows, setPersonRows] = useState<Row[]>([]);
+  // An answer asked for before a group of large records arrived leaves it
+  // out: the records already here are kept.
+  const update = (next: Data) =>
+    setData((old) => {
+      const late = (next.skipped || []).filter((g) => !(old.skipped || []).includes(g));
+      if (!late.length) return next;
+      const kept = late.flatMap((g) => heavyKinds[g]);
+      return {
+        ...next,
+        skipped: next.skipped!.filter((g) => !late.includes(g)),
+        rows: [...next.rows, ...old.rows.filter((r) => kept.includes(r.kind))],
+      };
+    });
+  useEffect(() => {
+    for (const g of initial.skipped || []) skipping.add(g);
+    return () => skipping.clear();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const heavy = {
+    skipped: d.skipped || [],
+    fetchGroup: async (group: string) => {
+      skipping.delete(group);
+      try {
+        update(await api());
+      } catch (e) {
+        skipping.add(group);
+        throw e;
+      }
+    },
+  };
   const { me, users } = d,
     // Archived history loaded on request; kept apart so refreshes keep it.
     rows = older.length ? [...d.rows, ...older] : d.rows,
@@ -2612,6 +2646,7 @@ export default function Portal({
   );
   return (
     <LangContext.Provider value={lang}>
+      <Heavy.Provider value={heavy}>
       <div
         className={"shell " + (hide ? "hide " : "") + (mobile ? "mobile" : "")}
         dir={lang === "ar" ? "rtl" : "ltr"}
@@ -3060,7 +3095,9 @@ export default function Portal({
             ) : page === "Integrations" && admin ? (
               <Integrations rows={rows} update={update} />
             ) : page === "Menus & navigation" && admin ? (
-              <MenuEditor rows={rows} update={update} />
+              <Needs group="site">
+                <MenuEditor rows={rows} update={update} />
+              </Needs>
             ) : page === "Site settings" && admin ? (
               <SiteSettings rows={rows} update={update} go={go} />
             ) : page === "Design & appearance" && admin ? (
@@ -3070,12 +3107,14 @@ export default function Portal({
             ) : page === "Announcement bar" && admin ? (
               <SiteBar rows={rows} busy={busy} send={send} />
             ) : page === "Website Studio" || page === "Blog posts" ? (
-              <Builder
-                key={page}
-                posts={page === "Blog posts"}
-                rows={rows}
-                update={update}
-              />
+              <Needs group="site">
+                <Builder
+                  key={page}
+                  posts={page === "Blog posts"}
+                  rows={rows}
+                  update={update}
+                />
+              </Needs>
             ) : page === "Payments" ? (
               <PaymentsPage rows={rows} users={d.users} me={me} busy={busy} send={send} />
             ) : page === "Subscriptions" ? (
@@ -3287,7 +3326,9 @@ export default function Portal({
             ) : page === "Coupons" && admin ? (
               <CouponsAdmin rows={rows} busy={busy} send={send} />
             ) : page === "Question bank" && admin ? (
-              <QuestionBank rows={rows} busy={busy} send={send} />
+              <Needs group="banks">
+                <QuestionBank rows={rows} busy={busy} send={send} />
+              </Needs>
             ) : page === "Quizzes" && admin ? (
               quizView &&
               rows.some((r) => r.kind === "quiz" && r.id === quizView.id) ? (
@@ -3736,6 +3777,7 @@ export default function Portal({
           </div>
         )}
       </div>
+      </Heavy.Provider>
     </LangContext.Provider>
   );
 }

@@ -55,7 +55,9 @@ import { SECRET_NAMES, PUBLIC_NAMES, canStoreSecrets, fromPage, seal, secret } f
 import { reports } from "../../../lib/reports";
 import { NextRequest, after } from "next/server";
 export const dynamic = "force-dynamic";
-export async function GET() {
+// The groups of large records the dashboard says it does not need.
+const skips = (req: NextRequest) => (req.headers.get("x-skip") || "").split(",");
+export async function GET(req: NextRequest) {
   try {
     const clock = stopwatch();
     const snapshot = await load(),
@@ -66,7 +68,7 @@ export async function GET() {
     check(u, "Please sign in", 401);
     await personal(snapshot, u);
     clock.mark("personal");
-    const body = compactView(state, u);
+    const body = compactView(state, u, skips(req));
     clock.mark("view");
     // The day this account last opened the platform (once a day; a failed
     // save is only a missed mark).
@@ -724,7 +726,7 @@ export async function POST(req: NextRequest) {
     if (["recite", "unrecite", "recitePlace"].includes(p.action))
       return Response.json(boardRecord(s, u, str(p.student, 64)));
     return Response.json({
-      ...compactView(s, u),
+      ...compactView(s, u, skips(req)),
       fileId,
       uploadUrl,
       uploadType,

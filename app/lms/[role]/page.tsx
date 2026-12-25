@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { load, identify, personal } from "../../../lib/server";
-import { compactView } from "../../../lib/domain";
+import { compactView, heavyKinds } from "../../../lib/domain";
 import Portal from "../../../ui/Portal";
 export default async function Dashboard({
   params,
@@ -35,7 +35,7 @@ export default async function Dashboard({
     <Portal
       open={open}
       lang={lang}
-      initial={compactView(state, me)}
+      initial={compactView(state, me, Object.keys(heavyKinds))}
       preview={process.env.VERCEL_ENV !== "production"}
     />
   );
