@@ -1,10 +1,19 @@
 import { test, expect, type Page } from "@playwright/test";
 const base = "http://127.0.0.1:3215";
 const act = async (page: Page, p: any, expected = 200) => {
-  const r = await page.request.post("/api/academy", {
-    headers: { Origin: base, "X-Academy": "1" },
-    data: p,
-  });
+  const send = () =>
+    page.request.post("/api/academy", {
+      headers: { Origin: base, "X-Academy": "1" },
+      data: p,
+    });
+  let r = await send();
+  // All sign-ins here come from one address, whose limit (25 a minute) is real:
+  // wait it out once instead of failing.
+  if (r.status() === 429 && p.action === "login" && expected !== 429) {
+    test.info().setTimeout(test.info().timeout + 75000);
+    await page.waitForTimeout(61000);
+    r = await send();
+  }
   const d = await r.json();
   expect(r.status(), JSON.stringify(d.error)).toBe(expected);
   return d;
