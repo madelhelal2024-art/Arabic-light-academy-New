@@ -7,7 +7,14 @@ import { cookies, headers } from "next/headers";
 export const metadata = {
   title: "Arabic Light Academy · Learning portal",
   robots: { index: false, follow: false },
-  icons: { icon: "/v18/logo.png", apple: "/apple-touch-icon.png" },
+  // The square mark, as on the website: the wide logo is unreadable in a tab.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   // The dashboard and sign-in page install as the same app as the website.
   manifest: "/manifest.webmanifest",
 };

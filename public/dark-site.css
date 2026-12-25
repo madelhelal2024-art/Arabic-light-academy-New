@@ -257,8 +257,7 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .reader-frame{background:#1e2127}
 :where(html[data-theme="dark"]) .reader-locked{background:#241911}
 :where(html[data-theme="dark"]) .rx-drawer{background:#1e2127}
-:where(html[data-theme="dark"]) .rx-pin,:where(html[data-theme="dark"]) .rx-close{background:#1e2127}
-:where(html[data-theme="dark"]) .rx-pin[aria-pressed="true"]{background:#2b1e15}
+:where(html[data-theme="dark"]) .rx-close{background:#1e2127}
 :where(html[data-theme="dark"]) a.rx-link:hover,:where(html[data-theme="dark"]) button.rx-link:hover{background:#2b1e15}
 :where(html[data-theme="dark"]) .rx-link .icon{background:#2b1e15}
 :where(html[data-theme="dark"]) .rx-drawer li.here .rx-link .icon{background:#1e212733}
@@ -344,11 +343,13 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .app-name{color:#d99670;border-inline-start:1px solid #4e3c2b}
 :where(html[data-theme="dark"]) .app-links a{color:#c9cdd4}
 :where(html[data-theme="dark"]) .app-links a:hover{background:#271c13;color:#d99670}
-:where(html[data-theme="dark"]) .rx-toc-btn{border:1px solid #55412e;background:#1e2127;color:#dadada}
-:where(html[data-theme="dark"]) .rx-toc-btn small{color:#d99670}
-:where(html[data-theme="dark"]) .rx-toc-ic{background:#271c13;color:#d99670}
+:where(html[data-theme="dark"]) .rx-toc{background:#1e2127;border:1px solid #4e3c2b}
+:where(html[data-theme="dark"]) .rx-toc-btn,:where(html[data-theme="dark"]) .rx-step{color:#d99670}
+:where(html[data-theme="dark"]) .rx-toc-btn{background:#271c13}
+:where(html[data-theme="dark"]) .rx-toc-btn:hover,:where(html[data-theme="dark"]) .rx-step:hover:not(:disabled){background:#312217}
 :where(html[data-theme="dark"]) .rx-toc-list{background:#1e2127;border:1px solid #55412e}
 :where(html[data-theme="dark"]) .rx-toc-list button{color:#dadada}
+:where(html[data-theme="dark"]) .rx-toc-list .verse button{background:#241b11}
 :where(html[data-theme="dark"]) .rx-toc-list button:hover{background:#271c13}
 :where(html[data-theme="dark"]) .rx-kinds{background:#1e2127;border:1px solid #4e3c2b}
 :where(html[data-theme="dark"]) .rx-kinds > *{color:#bfc5cd}

@@ -345,8 +345,10 @@ export function seriesPage(
   };
 }
 
-// The reader: the lesson fills the page; a drawer on the start side holds
-// the four books of the same surah, the book's lessons and the library.
+// The reader: the lesson fills the page. The menu on the start side holds the
+// four books of the same surah, the book's lessons and the library: on a wide
+// screen it stands beside the lesson until it is closed, on a phone it opens
+// over it.
 export function readerPage(
   s: State,
   lang: Lang,
@@ -457,8 +459,6 @@ export function readerPage(
     '<aside class="rx-drawer" id="rx-drawer" aria-label="' + (ar ? "قائمة القارئ" : "Reader menu") + '">' +
     '<div class="rx-top"><a class="rx-vol" href="' + base + "/library/" + esc(v.id) + '"><small>' +
     esc(v.bookSeries || "") + "</small><b>" + esc((ar && v.titleAr) || v.part || v.title) + "</b></a>" +
-    '<button type="button" class="rx-pin" data-drawer-pin aria-pressed="false" title="' +
-    (ar ? "تثبيت القائمة" : "Keep the menu open") + '">📌</button>' +
     '<button type="button" class="rx-close" data-drawer-close aria-label="' + (ar ? "إغلاق" : "Close") + '">×</button></div>' +
     views +
     "<h3>" + (ar ? "هذه السورة في" : "This surah in") + '</h3><ul class="rx-books">' + books + "</ul>" +
@@ -505,17 +505,22 @@ export function readerPage(
           .join("") +
         "</nav>"
       : "";
+  // The lesson's contents, beside the books: one step back or forward, or
+  // any verse from a list that drops down.
+  const toc =
+    open && !book
+      ? '<div class="rx-toc" data-toc hidden><button type="button" class="rx-step" data-toc-step="-1" aria-label="' + (ar ? "الجزء السابق من الدرس" : "Previous part of the lesson") + '">‹</button>' +
+        '<button type="button" class="rx-toc-btn" aria-expanded="false" aria-controls="rx-toc-list" title="' + (ar ? "فهرس الآيات" : "Verses") + '"><b data-toc-now></b><span aria-hidden="true">▾</span></button>' +
+        '<button type="button" class="rx-step" data-toc-step="1" aria-label="' + (ar ? "الجزء التالي من الدرس" : "Next part of the lesson") + '">›</button>' +
+        '<ol class="rx-toc-list" id="rx-toc-list" hidden></ol></div>'
+      : "";
   const body = open
     ? (book
         ? // The printed pages, drawn one under another (PDF.js, served here).
           '<div class="book-pages" data-pdf="' + img(l.pdf) + '"><p class="book-wait">' +
           (ar ? "جارٍ تحميل صفحات الكتاب…" : "Loading the book pages…") +
           '</p><noscript><a class="btn" href="' + img(l.pdf) + '">' + (ar ? "افتح ملف PDF" : "Open the PDF") + "</a></noscript></div>"
-        : // The lesson's contents, as a list that drops down at the side.
-          '<div class="rx-toc" data-toc hidden><button type="button" class="rx-toc-btn" aria-expanded="false" aria-controls="rx-toc-list">' +
-          '<span class="rx-toc-ic" aria-hidden="true">☰</span><span><small>' + (ar ? "فهرس الآيات" : "Verses") + '</small><b data-toc-now></b></span><span aria-hidden="true">▾</span></button>' +
-          '<ol class="rx-toc-list" id="rx-toc-list" hidden></ol></div>' +
-          '<div class="reader-frame"><iframe title="' + esc(title(l, ar)) + '" src="' + img(l.file) +
+        : '<div class="reader-frame"><iframe title="' + esc(title(l, ar)) + '" src="' + img(l.file) +
           '" sandbox="allow-scripts allow-forms allow-popups allow-modals" allow="fullscreen; autoplay" allowfullscreen></iframe></div>') +
       (user
         ? ""
@@ -549,9 +554,8 @@ export function readerPage(
     share: img(v.cover),
     html:
       '<section class="rx" data-reader' + (user && open ? ' data-lesson="' + esc(l.id) + '"' : "") + ">" +
-      '<div class="rx-edge" data-drawer-edge aria-hidden="true"></div>' +
       drawer +
-      '<main class="rx-main">' + tools + kinds + body + "</main></section>",
+      '<main class="rx-main">' + tools + (kinds || toc ? '<div class="rx-row">' + kinds + toc + "</div>" : "") + body + "</main></section>",
   };
 }
 
@@ -586,7 +590,6 @@ export function bookReaderPage(s: State, lang: Lang, bookId: string, user: User 
   const drawer =
     '<aside class="rx-drawer" id="rx-drawer" aria-label="' + (ar ? "قائمة القارئ" : "Reader menu") + '">' +
     '<div class="rx-top"><a class="rx-vol" href="' + base + "/library/" + esc(b.id) + '"><small>' + esc(b.bookSeries || b.program || "") + "</small><b>" + esc(name) + "</b></a>" +
-    '<button type="button" class="rx-pin" data-drawer-pin aria-pressed="false" title="' + (ar ? "تثبيت القائمة" : "Keep the menu open") + '">📌</button>' +
     '<button type="button" class="rx-close" data-drawer-close aria-label="' + (ar ? "إغلاق" : "Close") + '">×</button></div>' +
     (b.cover ? '<img class="rx-book-cover" src="' + img(b.cover) + '" alt=""/>' : "") +
     (b.body ? '<p class="rx-about">' + esc(b.body.slice(0, 300)) + "</p>" : "") +
@@ -628,6 +631,6 @@ export function bookReaderPage(s: State, lang: Lang, bookId: string, user: User 
     title: name,
     description: (b.body || "").slice(0, 155),
     share: img(b.cover),
-    html: '<section class="rx rx-book" data-reader>' + '<div class="rx-edge" data-drawer-edge aria-hidden="true"></div>' + drawer + '<main class="rx-main">' + tools + body + "</main></section>",
+    html: '<section class="rx rx-book" data-reader>' + drawer + '<main class="rx-main">' + tools + body + "</main></section>",
   };
 }

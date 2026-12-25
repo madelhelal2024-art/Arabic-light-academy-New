@@ -3280,6 +3280,7 @@ test("Series volume: four books, a free lesson, locked lessons and progress", as
   page,
   browser,
 }) => {
+  test.setTimeout(75000);
   await sign(page, "admin");
   const upload = async (name: string, body: string) => {
     const r = await page.request.post("/api/academy", {
@@ -3288,7 +3289,8 @@ test("Series volume: four books, a free lesson, locked lessons and progress", as
         file: {
           name,
           mimeType: "text/html",
-          buffer: Buffer.from("<!doctype html><title>" + body + "</title><h1>" + body + "</h1>"),
+          // Like a real lesson: it sends its sections and moves when asked.
+          buffer: Buffer.from("<!doctype html><title>" + body + "</title><h1>" + body + "</h1><p></p><script>let at=0;const S=['Introduction','Verse 1','Verse 2','Verse 3','Final quiz'],tell=()=>{document.querySelector('p').textContent=S[at];parent.postMessage({type:'ala-lesson',sections:S,current:at},'*')};addEventListener('message',e=>{if(e.data.type==='ala-go'){at=e.data.index;tell()}if(e.data.type==='ala-hello')tell()});tell()</script>"),
         },
       },
     });
@@ -3383,8 +3385,46 @@ test("Series volume: four books, a free lesson, locked lessons and progress", as
   await expect(drawer.locator(".rx-books li")).toHaveCount(4);
   await expect(drawer.locator(".rx-books li").nth(1)).toContainText("Soon");
   await expect(drawer.getByRole("link", { name: "Browse the library" })).toBeVisible();
+  // It stands beside the lesson, covers nothing, and stays there on the
+  // next page until it is closed.
+  const beside = async () => {
+    const a = (await drawer.boundingBox())!,
+      b = (await visitor.locator(".rx-main").boundingBox())!;
+    expect(a.x + a.width).toBeLessThanOrEqual(b.x);
+  };
+  await beside();
+  await visitor.locator(".rx-title").click();
+  await visitor.reload();
+  await expect(drawer).toBeInViewport();
+  await beside();
   await drawer.getByRole("button", { name: "Close" }).click();
   await expect(drawer).not.toBeInViewport();
+  await visitor.reload();
+  await expect(visitor.locator(".rx-toc")).toBeVisible();
+  await expect(drawer).not.toBeInViewport();
+  // The verses: a step at a time, or any of them from the list.
+  const part = visitor.frameLocator(".reader-frame iframe").locator("p"),
+    toc = visitor.locator(".rx-toc");
+  await expect(toc.getByRole("button", { name: "Previous part of the lesson" })).toBeDisabled();
+  await toc.getByRole("button", { name: "Next part of the lesson" }).click();
+  await expect(part).toHaveText("Verse 1");
+  await expect(toc.locator("[data-toc-now]")).toHaveText("Verse 1");
+  await toc.locator(".rx-toc-btn").click();
+  await toc.getByRole("button", { name: "Verse 3", exact: true }).click();
+  await expect(part).toHaveText("Verse 3");
+  await expect(toc.locator(".rx-toc-list")).toBeHidden();
+  await toc.locator(".rx-toc-btn").click();
+  await expect(toc.locator(".rx-toc-list")).toBeVisible();
+  await part.click();
+  await expect(toc.locator(".rx-toc-list")).toBeHidden();
+  // On a phone the menu opens over the lesson; a tap outside closes it.
+  await visitor.setViewportSize({ width: 390, height: 844 });
+  expect(await visitor.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await visitor.getByRole("button", { name: "☰" }).click();
+  await expect(drawer).toBeInViewport();
+  await visitor.mouse.click(375, 500);
+  await expect(drawer).not.toBeInViewport();
+  await visitor.setViewportSize({ width: 1280, height: 720 });
   // Book view: the lesson's printed pages.
   await visitor.locator(".rx-bar").getByRole("link", { name: "Book view" }).click();
   await expect(visitor).toHaveURL(new RegExp("/library/read/" + free.id + "/book$"));
@@ -3397,6 +3437,10 @@ test("Series volume: four books, a free lesson, locked lessons and progress", as
   await expect(visitor.locator(".reader-locked")).toContainText("Buy the volume to open");
   await visitor.goto("/ar/library/read/" + free.id);
   await expect(visitor.locator(".rx-title h1")).toHaveText("الدرس 01 · سورة الناس");
+  await expect(visitor.locator(".rx-index li").nth(1)).toHaveText("الآية ١");
+  // The platform's pages carry the same square icon as the website.
+  await visitor.goto("/login");
+  await expect(visitor.locator('link[rel="icon"]').first()).toHaveAttribute("href", "/favicon.ico");
   await visitor.close();
 
   // A learner marks the free lesson complete, then buys the volume.
