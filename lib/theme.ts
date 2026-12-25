@@ -8,7 +8,9 @@ export const THEME_BOOT =
 // A dashboard address such as /lms/admin#person/… names its page after the #,
 // which the server never sees: it draws the Dashboard first. This marks the
 // page before anything is drawn, so a loading sign shows instead of the wrong
-// page until the Portal opens the right one and removes the mark.
+// page until the Portal opens the right one and removes the mark. An address
+// that also says ?open= (ui/links.ts) is drawn right by the server: no mark.
 export const OPENING_BOOT =
-  "if(/^\\/lms(\\/|$)/.test(location.pathname)&&location.hash.length>1&&location.hash!=='#Dashboard')" +
+  "if(/^\\/lms(\\/|$)/.test(location.pathname)&&location.hash.length>1&&location.hash!=='#Dashboard'" +
+  "&&location.hash!=='#'+new URLSearchParams(location.search).get('open'))" +
   "document.documentElement.setAttribute('data-opening','')";

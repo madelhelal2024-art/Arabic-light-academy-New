@@ -4313,6 +4313,21 @@ test("A dashboard page opened in its own tab never shows the Dashboard first; Bo
   await expect(tab.locator("#content")).toContainText("teacher@academy.test");
   expect(await tab.locator("html").getAttribute("data-opening")).toBeNull();
   expect(await tab.evaluate(() => (window as any).seen)).toEqual(["Person file"]);
+  // The platform's own links also tell the server, which draws the page itself:
+  // it is there from the first frame, before any script, with no loading sign.
+  const link = "/lms/admin?open=person/" + teacher.id + "#person/" + teacher.id;
+  const problems: string[] = [];
+  tab.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+  tab.on("pageerror", (e) => problems.push(e.message));
+  await tab.goto(link, { waitUntil: "commit" });
+  await expect(tab.locator("#content")).toContainText("teacher@academy.test");
+  expect(await tab.locator("html").getAttribute("data-opening")).toBeNull();
+  await tab.waitForLoadState("networkidle");
+  expect(await tab.evaluate(() => (window as any).seen)).toEqual(["Person file"]);
+  expect(problems).toEqual([]);
+  // Moving on from it forgets the person, so a reload opens the right page.
+  await tab.evaluate(() => void (location.hash = "Users"));
+  await expect(tab).not.toHaveURL(/open=/);
   // The Dashboard itself still shows at once.
   await tab.goto("/lms/admin");
   await expect(tab.locator("#content h1")).toHaveText("Dashboard");

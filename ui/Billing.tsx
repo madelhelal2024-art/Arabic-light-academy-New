@@ -4,6 +4,7 @@
 // numbers the receipt and opens the class hours), downloads or sends the
 // receipt as a PDF, and refunds. Learners and parents see their own payments
 // and download receipts.
+import { personLink } from "./links";
 import { useMemo, useState } from "react";
 import { FileDown, Send, Plus, Receipt, X, CheckCircle } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
@@ -184,7 +185,7 @@ export function Payments({
                     {me.role !== "student" && (
                       <td>
                         {admin ? (
-                          <a href={"#person/" + r.student} target="_blank" rel="noreferrer" dir="auto">
+                          <a href={personLink(r.student)} target="_blank" rel="noreferrer" dir="auto">
                             {name(r.student)}
                           </a>
                         ) : (
@@ -462,7 +463,7 @@ export function Subscriptions({ rows, users, me }: { rows: Row[]; users: Person[
                     {me.role !== "student" && (
                       <td>
                         {me.role === "admin" ? (
-                          <a href={"#person/" + r.student} target="_blank" rel="noreferrer" dir="auto">
+                          <a href={personLink(r.student)} target="_blank" rel="noreferrer" dir="auto">
                             {name(r.student)}
                           </a>
                         ) : (

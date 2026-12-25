@@ -58,6 +58,7 @@ import ScheduleCards from "./ScheduleCards";
 import { useRows, EARLY } from "./shared";
 import type { QuizPage } from "./QuizAdmin";
 import Member from "./Member";
+import { classLink, personLink } from "./links";
 import PersonFile, { MyPayslips, TeacherInvoices } from "./PersonFile";
 import { Payments as PaymentsPage, Subscriptions as SubscriptionsPage } from "./Billing";
 import { ClassFile, CourseAttendance, EnrollmentsBoard, LinkCheck } from "./LiveOps";
@@ -1192,11 +1193,14 @@ export default function Portal({
   initial,
   preview = true,
   lang: startLang = "en",
+  open = "",
 }: {
   initial: Data;
   preview?: boolean;
   // The language the server chose from cookies (see app/lms/[role]/page.tsx).
   lang?: Lang;
+  // The person or class the address asks for (ui/links.ts), drawn at once.
+  open?: string;
 }) {
   useStackedTables();
   useDateFields();
@@ -1226,7 +1230,9 @@ export default function Portal({
   setActiveLang(lang);
   const tr = (text: string) => translate(lang, text);
   const [d, update] = useState(initial),
-    [page, setPage] = useState("Dashboard"),
+    [page, setPage] = useState(
+      open.startsWith("person/") ? "Person file" : open.startsWith("class/") ? "Class file" : "Dashboard",
+    ),
     // An administrator's open course: its details or its unit management.
     [quizView, viewQuiz] = useState<{ id: string; page: QuizPage } | null>(
       null,
@@ -1243,8 +1249,8 @@ export default function Portal({
     [find, search] = useState(""),
     [query, filter] = useState(""),
     [peopleType, peopleFilter] = useState(""),
-    [memberId, selectMember] = useState(""),
-    [classId, selectClass] = useState(""),
+    [memberId, selectMember] = useState(open.startsWith("person/") ? open.slice(7) : ""),
+    [classId, selectClass] = useState(open.startsWith("class/") ? open.slice(6) : ""),
     [status, limit] = useState(""),
     [modal, dialog] = useState(""),
     [item, focus] = useState<Row>(),
@@ -1631,18 +1637,20 @@ export default function Portal({
       wait(false);
     }
   }
-  // Each page has its own title in the browser tab (and in history).
+  // The page the address names is drawn now: take the loading sign away.
   useEffect(() => {
+    if (loaded) document.documentElement.removeAttribute("data-opening");
+  }, [loaded]);
+  // Each page has its own title in the browser tab (and in history). While
+  // the page is still opening, the title would name the wrong one.
+  useEffect(() => {
+    if (document.documentElement.hasAttribute("data-opening")) return;
     const name = tx(page) + " · " + tx("Arabic Light Academy");
     document.title = name;
     // On first load the page's own head is applied after this: set it again.
     const later = setTimeout(() => (document.title = name), 300);
     return () => clearTimeout(later);
-  }, [page]);
-  // The page the address names is drawn now: take the loading sign away.
-  useEffect(() => {
-    if (loaded) document.documentElement.removeAttribute("data-opening");
-  }, [loaded]);
+  }, [page, loaded]);
   useEffect(() => {
     mount(true);
     function route() {
@@ -1650,6 +1658,9 @@ export default function Portal({
       try {
         label = decodeURIComponent(location.hash.slice(1));
       } catch {}
+      // Moved on from the page the tab was opened for: forget its ?open=.
+      if (location.search && new URLSearchParams(location.search).get("open") !== label)
+        history.replaceState(history.state, "", location.pathname + location.hash);
       // A class's own page (staff), opened in its own tab.
       if (label.startsWith("class/")) {
         selectClass(label.slice(6));
@@ -1918,7 +1929,7 @@ export default function Portal({
           </form>
         )}
         {r.kind === "session" && admin && (
-          <a className="button" href={"#class/" + r.id} target="_blank" rel="noreferrer">
+          <a className="button" href={classLink(r.id)} target="_blank" rel="noreferrer">
             {tx("Open the class page")}
           </a>
         )}
@@ -2457,7 +2468,7 @@ export default function Portal({
                     {admin ? (
                       <a
                         className="button"
-                        href={"#person/" + x.id}
+                        href={personLink(x.id)}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -3797,7 +3808,7 @@ function AdminFigures({ f, go }: { f: any; go: (page: string) => void }) {
               {f.teachers.map((t: any) => (
                 <tr key={t.id}>
                   <td>
-                    <a href={"#person/" + t.id} target="_blank" rel="noreferrer" dir="auto">
+                    <a href={personLink(t.id)} target="_blank" rel="noreferrer" dir="auto">
                       {t.name}
                     </a>
                   </td>

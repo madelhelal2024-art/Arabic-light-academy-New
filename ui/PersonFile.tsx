@@ -3,6 +3,7 @@
 // are, how to reach them, and, by role, their learning record and payments
 // (students), their children and follow-up (parents), or their classes,
 // hours and pay statements (teachers). Managing courses stays in Member.
+import { personLink } from "./links";
 import { useEffect, useMemo, useState } from "react";
 import {
   Mail,
@@ -32,7 +33,7 @@ const day = (iso?: string) =>
   iso ? new Date(iso).toLocaleDateString(activeLocale(), { day: "numeric", month: "short", year: "numeric" }) : "—";
 const money = (n: number, c = "USD") => n.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + c;
 // Link to another person's file, in a new tab.
-const fileLink = (id: string) => "#person/" + id;
+const fileLink = personLink;
 
 export default function PersonFile({
   person,

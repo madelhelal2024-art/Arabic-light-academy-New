@@ -2,6 +2,7 @@
 // Exam administration like the original platform: quiz management, quiz
 // details, settings, questions, attempts with question-by-question marking,
 // results and analytics, a student preview, and proctoring.
+import { personLink } from "./links";
 import { levelResult } from "../lib/levels";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -1872,11 +1873,11 @@ function ResultsBoard({
                   return (
                     <tr key={a.id}>
                       <td>
-                        <a href={"#person/" + a.student} target="_blank" rel="noreferrer" dir="auto">
+                        <a href={personLink(a.student)} target="_blank" rel="noreferrer" dir="auto">
                           {name(a.student)}
                         </a>
                       </td>
-                      <td>{t ? <a href={"#person/" + t} target="_blank" rel="noreferrer" dir="auto">{name(t)}</a> : "—"}</td>
+                      <td>{t ? <a href={personLink(t)} target="_blank" rel="noreferrer" dir="auto">{name(t)}</a> : "—"}</td>
                       <td dir="auto">{quizzes.get(a.ref!)?.title || a.title}</td>
                       <td>
                         <span className={"tag " + tone(o.state === "Needs grading" ? null : o.percent)}>
@@ -1913,7 +1914,7 @@ function ResultsBoard({
               const s = summary(inProgram.filter((a) => (courses.get(a.course!)?.teacher || "") === t));
               return (
                 <tr key={t || "none"}>
-                  <td>{t ? <a href={"#person/" + t} target="_blank" rel="noreferrer" dir="auto">{name(t)}</a> : tx("No teacher assigned")}</td>
+                  <td>{t ? <a href={personLink(t)} target="_blank" rel="noreferrer" dir="auto">{name(t)}</a> : tx("No teacher assigned")}</td>
                   <td>{s.learners}</td>
                   <td>{s.attempts}</td>
                   <td>
