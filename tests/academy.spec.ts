@@ -5469,3 +5469,15 @@ test("Library search from an address", async ({ page }) => {
   await expect(page.locator("#store-search")).toHaveValue("zzz-no-such-book");
   await expect(page.locator(".book-card:visible")).toHaveCount(0);
 });
+
+test("the joining steps: level, placement test, free class, then registration", async ({ page }) => {
+  for (const [path, last] of [["/", "Register and start"], ["/ar", "سجّل وابدأ"], ["/arabic", "Register and start"], ["/tajweed", "Register and start"], ["/islamic", "Register and start"]]) {
+    await page.goto(path);
+    const steps = page.locator(".ala-steps h3");
+    await expect(steps).toHaveCount(4);
+    await expect(steps.last()).toHaveText(last);
+  }
+  await page.goto("/");
+  const hrefs = await page.locator(".ala-steps .card a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+  expect(hrefs).toEqual(["/programs", "/placement", "/book-class", "/signup"]);
+});

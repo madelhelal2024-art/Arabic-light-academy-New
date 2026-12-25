@@ -395,10 +395,29 @@ export function initialPage(slug: string, post = false): Page {
 export function live(p?: Page, now = Date.now()) {
   return !!p && (!p.publishAt || Date.parse(p.publishAt) <= now);
 }
+// Pages saved before the joining steps changed (level, placement test, free
+// class, registration) hold the former steps' words, which no longer fit the
+// section: they get the new ones, and the home page its new picture. A
+// section already saved with the new steps is left as its editor wrote it.
+export function renewed(page: Page): Page {
+  return {
+    ...page,
+    blocks: page.blocks.map((b) => {
+      if (
+        ["home-5", "arabic-steps", "tajweed-steps", "islamic-steps"].includes(b.type) &&
+        b.en.length !== templates[b.type].texts.length
+      )
+        return { ...block(b.type, b.key), style: b.style };
+      if (b.type === "home-0" && b.images[0] === "/v18/1.webp")
+        return { ...b, images: templates["home-0"].images };
+      return b;
+    }),
+  };
+}
 export function published(s: State, slug: string): Page | undefined {
   const pub = s.rows.find((r) => r.kind === "publication" && r.slug === slug)?.page;
   return (
-    (live(pub) ? pub : undefined) ||
+    (pub && live(pub) ? renewed(pub) : undefined) ||
     (Object.hasOwn(builtins, slug) ? initialPage(slug) : undefined)
   );
 }

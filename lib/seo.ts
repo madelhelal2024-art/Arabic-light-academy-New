@@ -6,6 +6,9 @@ import sizes from "./imagesizes.json";
 import { WHATSAPP } from "./assistant";
 
 import type { Crumb } from "./crumbs";
+const FAMILY = "/v18/family.webp";
+const FAMILY_SET =
+  'srcset="/v18/family-800.webp 800w, /v18/family.webp 1600w" sizes="(max-width: 650px) 92vw, 58vw"';
 export type SeoInput = {
   origin: string; // https://example.com, no trailing slash
   lang: "en" | "ar";
@@ -143,7 +146,12 @@ export function seoHead(p: SeoInput, html: string) {
   // The main picture of the page is fetched first.
   const lcp = /<img\b[^>]*\bfetchpriority="high"[^>]*>/.exec(html)?.[0];
   const lcpSrc = lcp && /\bsrc="([^"]+)"/.exec(lcp)?.[1];
-  if (lcpSrc) tags.push('<link rel="preload" as="image" href="' + lcpSrc + '" fetchpriority="high">');
+  if (lcpSrc)
+    tags.push(
+      '<link rel="preload" as="image" href="' + lcpSrc + '"' +
+        (lcpSrc === FAMILY ? " " + FAMILY_SET.replace("srcset=", "imagesrcset=").replace("sizes=", "imagesizes=") : "") +
+        ' fetchpriority="high">',
+    );
   return tags.join("");
 }
 
@@ -165,7 +173,9 @@ export function sizeImages(html: string) {
   return ready.replace(/<img\b(?![^>]*\bwidth=)[^>]*>/g, (tag) => {
     const src = /\bsrc="([^"?#]+)/.exec(tag)?.[1];
     const wh = src && (sizes as Record<string, number[]>)[src];
-    return wh ? tag.replace(/^<img\b/, '<img width="' + wh[0] + '" height="' + wh[1] + '"') : tag;
+    // Phones take the smaller copy of the large family picture.
+    const set = src === FAMILY ? " " + FAMILY_SET : "";
+    return wh ? tag.replace(/^<img\b/, '<img width="' + wh[0] + '" height="' + wh[1] + '"' + set) : tag;
   });
 }
 

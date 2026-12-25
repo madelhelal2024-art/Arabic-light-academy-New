@@ -253,7 +253,7 @@
         "/programs"
       ],
       "images": [
-        "/v18/1.webp"
+        "/v18/family.webp"
       ],
       "alts": [
         "academy learning scene"
@@ -348,24 +348,28 @@
       "label": "Flexible Learning Options"
     },
     "home-5": {
-      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L0__\">__T8__</a></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L1__\">__T9__</a></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L2__\">__T10__</a></article></div></div></div>",
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid four\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L0__\">__T10__</a></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L1__\">__T11__</a></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L2__\">__T12__</a></article><article class=\"card\"><span class=\"step\">04</span><h3>__T8__</h3><p>__T9__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L3__\">__T13__</a></article></div></div></div>",
       "texts": [
         "Your Learning Journey",
-        "Three simple steps to get started.",
-        "Create your account",
-        "One free account for your courses, live classes, books and progress.",
-        "Choose your course",
-        "Join a course from the catalogue, or request a free placement test and we suggest the right level.",
-        "Study in your platform",
-        "Lessons, live classes in your schedule, quizzes and your books — all in one place.",
-        "Create an account →",
-        "Browse courses →",
-        "Sign in →"
+        "Four simple steps to get started.",
+        "Find the right level for you",
+        "See our programs and their levels, and choose the one closest to you or your child.",
+        "Book your placement test",
+        "Send your details and we arrange a time with you. The test is free and confirms your level.",
+        "Take your free class",
+        "Meet your teacher in a free live class and see how we teach.",
+        "Register and start",
+        "Create your account, choose your plan and start your live classes.",
+        "Explore the programs →",
+        "Book the test →",
+        "Book your free class →",
+        "Create an account →"
       ],
       "links": [
-        "/signup",
-        "/library/courses",
-        "/login"
+        "/programs",
+        "/placement",
+        "/book-class",
+        "/signup"
       ],
       "images": [],
       "alts": [],
@@ -2433,7 +2437,7 @@
       ],
       "links": [],
       "images": [
-        "/v18/1.webp"
+        "/v18/family.webp"
       ],
       "alts": [
         "academy learning scene"
@@ -2794,16 +2798,18 @@
       "label": "Who is it for?"
     },
     "arabic-steps": {
-      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid four\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article><article class=\"card\"><span class=\"step\">04</span><h3>__T8__</h3><p>__T9__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T10__</a></p></div></div>",
       "texts": [
         "How do you start?",
-        "Start in three simple steps",
+        "Start in four simple steps",
+        "Find the right level for you",
+        "See the program's stages and levels, and choose the one closest to you or your child.",
         "Book a placement test",
         "Send your details and choose a suitable time for the test.",
-        "Find your stage and level",
-        "We assess your skills and set the right stage and level for you.",
-        "Start your live classes",
-        "Join your teacher and start learning with a clear, organised plan.",
+        "Take your free class",
+        "Meet your teacher in a free live class and see how we teach.",
+        "Register and start",
+        "Create your account and start your live classes with a clear, organised plan.",
         "Book a free placement test →"
       ],
       "links": [
@@ -2917,16 +2923,18 @@
       ]
     },
     "islamic-steps": {
-      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid four\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article><article class=\"card\"><span class=\"step\">04</span><h3>__T8__</h3><p>__T9__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T10__</a></p></div></div>",
       "texts": [
         "How do you start?",
-        "Start in three simple steps",
+        "Start in four simple steps",
         "Choose your track",
         "Choose creed, fiqh, Seerah or hadith, or combine more than one track.",
         "Book a learning consultation",
         "We set the student's level and learning goals.",
-        "Start your own plan",
-        "Start your classes with a plan that fits your needs.",
+        "Take your free class",
+        "Meet your teacher in a free live class and see how we teach.",
+        "Register and start",
+        "Create your account and start your live classes with a clear, organised plan.",
         "Book a free learning consultation →"
       ],
       "links": [
@@ -3140,16 +3148,18 @@
       "label": "What will the student learn?"
     },
     "tajweed-steps": {
-      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid four\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article><article class=\"card\"><span class=\"step\">04</span><h3>__T8__</h3><p>__T9__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T10__</a></p></div></div>",
       "texts": [
         "How do you start?",
-        "Start in three steps",
+        "Start in four simple steps",
+        "Find the right level for you",
+        "See the program's stages and levels, and choose the one closest to you or your child.",
         "Book a placement test",
-        "Send the student's details and choose a suitable time.",
-        "Read to the teacher",
         "The teacher listens to the recitation and assesses the reading, articulation and the rules the student already knows.",
-        "Start at the right level",
-        "The first, second, third or fourth level is recommended according to the assessment.",
+        "Take your free class",
+        "Meet your teacher in a free live class and see how we teach.",
+        "Register and start",
+        "Create your account and start your live classes with a clear, organised plan.",
         "Book a free placement test →"
       ],
       "links": [

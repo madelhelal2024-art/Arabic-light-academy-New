@@ -16,6 +16,7 @@ const general = new Set([
 ]);
 const shown: Record<string, [string, string]> = {
   "/v18/1.webp": ["A family with two children in a live video lesson with their teacher", "أسرة مع طفلين في حصة مرئية مباشرة مع المعلّم"],
+  "/v18/family.webp": ["Parents and their two children smiling at their teacher in a live video lesson", "أب وأم وطفلاهما يبتسمون لمعلّمهم في حصة مرئية مباشرة"],
   "/v18/7.webp": ["Two male and two female teachers of the academy", "معلّمان ومعلّمتان من الأكاديمية"],
   "/v18/8.webp": ["A laptop showing the academy's logo beside a lantern and books", "حاسوب محمول يعرض شعار الأكاديمية بجوار فانوس وكتب"],
   "/v18/10.webp": ["A laptop with the Arabic Light Academy logo, books and a lantern", "حاسوب محمول عليه شعار أكاديمية نور العربية وكتب وفانوس"],

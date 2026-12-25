@@ -30,6 +30,7 @@ const PuckStudio = dynamic(() => import("./PuckStudio"), { ssr: false, loading: 
 import {
   builtins,
   initialPage,
+  renewed,
   extras,
   render,
   block,
@@ -114,7 +115,7 @@ export default function Builder({ rows, update, posts }: Props) {
   }, [width, pageOpen, full]);
   function open(k: string, newPage?: Page) {
     let row = latest(k);
-    const opened = newPage || row?.page || initialPage(k);
+    const opened = renewed(newPage || row?.page || initialPage(k));
     set({ ...opened, menu: siteMenu(opened) });
     if (innerWidth < 760) resize(390);
     select(0);
@@ -835,7 +836,7 @@ export default function Builder({ rows, update, posts }: Props) {
                       </small>
                       <button
                         onClick={() => {
-                          edit(r.page);
+                          edit(renewed(r.page));
                           select(0);
                           choose("Content");
                         }}
