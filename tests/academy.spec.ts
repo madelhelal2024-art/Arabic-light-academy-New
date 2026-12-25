@@ -3482,6 +3482,9 @@ test("Learner courses: cards with progress, studying lessons, admin enrolment an
   await learner.getByRole("button", { name: "Mark complete and continue" }).click();
   await expect(learner.locator(".study-head h1")).toHaveText("Second reading");
   await expect(learner.locator(".study-unit-head")).toContainText("1/2");
+  // A finished lesson is cheered for a moment, without covering the page.
+  await expect(learner.locator(".celebrate-card.lesson")).toBeVisible();
+  await expect(learner.locator(".celebrate-card")).toHaveCount(0);
   await expect(learner.locator(".study-course")).toContainText("50%");
   // Another learner's lesson cannot be marked from here; a course the learner
   // is not in cannot either.
@@ -3508,7 +3511,12 @@ test("Learner courses: cards with progress, studying lessons, admin enrolment an
   await card.locator(".learn-actions .primary").click();
   await expect(learner.locator(".study-head h1")).toHaveText("Second reading");
   await learner.getByRole("button", { name: "Mark complete and continue" }).click();
+  await expect(learner.locator(".celebrate-card.course")).toBeVisible();
   await expect(learner.locator(".study-course")).toContainText("100%");
+  // A finished course fills its bar to the end.
+  await expect
+    .poll(() => learner.locator(".study-course .bar span").evaluate((e: any) => Math.round((e.offsetWidth * 100) / e.parentElement.offsetWidth)))
+    .toBe(100);
   await learner.locator(".study-top").getByRole("button", { name: "My courses" }).click();
   await learner.getByRole("button", { name: "Completed courses", exact: true }).first().click();
   const doneCard = learner.locator(".learn-card", { hasText: "Study page course" });

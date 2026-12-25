@@ -2392,6 +2392,8 @@ const ar: Record<string, string> = {
   "Go to the assignment": "اذهب إلى التكليف",
   "Completed · undo": "مكتمل · تراجع",
   "Mark complete and continue": "أكملت الدرس، تابع",
+  "Well done! Lesson completed": "أحسنت! أكملت الدرس",
+  "Well done! You finished the course": "أحسنت! أنهيت الدورة كلها",
   "This course has no lessons yet.": "لا توجد دروس في هذه الدورة بعد.",
   "Course content": "محتوى الدورة",
   "Dark mode": "الوضع الليلي",

@@ -1,0 +1,47 @@
+"use client";
+// A figure that counts up to its value when it appears (after Animate UI's
+// Counting Number). It keeps its place while the library loads, and shows the
+// value as it is if that takes long or the device asks for less motion.
+import { useEffect, useLayoutEffect, useRef } from "react";
+
+const useBefore = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+export function CountUp({ value }: { value: string | number }) {
+  const at = useRef<HTMLSpanElement>(null);
+  const shown = useRef(0);
+  const text = String(value);
+  useBefore(() => {
+    const el = at.current,
+      to = Number(text);
+    if (!el || !Number.isFinite(to) || to === shown.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const decimals = (text.split(".")[1] || "").length;
+    let stop = () => {},
+      over = false;
+    const settle = () => {
+      over = true;
+      el.style.opacity = "";
+      el.textContent = text;
+      shown.current = to;
+    };
+    el.style.opacity = "0";
+    const late = setTimeout(settle, 500);
+    import("./count").then(({ animate }) => {
+      if (over) return;
+      clearTimeout(late);
+      el.style.opacity = "";
+      const run = animate(shown.current, to, {
+        duration: 0.9,
+        ease: [0.16, 1, 0.3, 1],
+        onUpdate: (n) => (el.textContent = n.toFixed(decimals)),
+        onComplete: settle,
+      });
+      stop = () => run.stop();
+    }, settle);
+    return () => {
+      clearTimeout(late);
+      stop();
+      if (!over) settle();
+    };
+  }, [text]);
+  return <span ref={at}>{text}</span>;
+}

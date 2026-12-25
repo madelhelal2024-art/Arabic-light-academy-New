@@ -4783,7 +4783,7 @@ table.attempts td {
 .learn-progress { display: grid; gap: 6px; padding-top: 10px; margin-top: auto; border-top: 1px solid #eef0f3; }
 .learn-progress small { color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .learn-progress small svg { width: 12px; height: 12px; }
-.learn .bar, .study .bar { height: 7px; border-radius: 99px; background: #f0e7df; overflow: hidden; }
+.learn .bar, .study .bar { display: block; height: 7px; border-radius: 99px; background: #f0e7df; overflow: hidden; }
 .learn .bar span, .study .bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e08a43, #9d4017); }
 .learn-actions { display: flex; gap: 8px; }
 .learn-actions .primary { flex: 1; justify-content: center; background: linear-gradient(135deg, #f7a531, #ef8a16); border: 0; color: #fff; padding: 11px; }
@@ -6028,3 +6028,23 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .content:focus { outline: none; }
 /* The sign-in pages' soft glow stays inside the screen on phones. */
 .login section { overflow: hidden; }
+
+/* The learner's dashboard in motion (ui/Motion.tsx) */
+.rise { display: grid; min-width: 0; }
+.learn-filters { position: relative; }
+.learn-filters button { position: relative; }
+.filter-light { position: absolute; top: 0; left: 0; border-radius: 99px; background: linear-gradient(135deg, #c56e32, #9d4017); pointer-events: none; }
+/* Until the light arrives its button reads like the others. */
+.learn-filters.moving button.on { background: transparent; color: var(--ink); }
+.learn-filters.moving button.on b { background: #eef0f3; color: var(--muted); }
+.fold { overflow: hidden; }
+.study-lesson .st > span { display: grid; }
+.celebrate { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; pointer-events: none; }
+.celebrate:empty { display: none; }
+.celebrate-card { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 16px 24px; border: 1px solid #b7dfc3; border-radius: 18px; background: #fff; color: #1f7a3d; box-shadow: 0 18px 50px #22334a33; }
+.celebrate-card b { font-size: 17px; }
+.celebrate-card svg { flex: none; width: 28px; height: 28px; }
+.celebrate-card.course { flex-direction: column; padding: 26px 34px; border-color: #ecc9a8; color: #9d4017; text-align: center; }
+.celebrate-card.course b { font-size: 21px; }
+.celebrate-card.course svg { width: 56px; height: 56px; color: #e08a43; }
+.celebrate-card i { position: absolute; z-index: -1; width: 10px; height: 10px; margin: -5px; border-radius: 50%; }
