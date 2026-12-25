@@ -12,9 +12,10 @@ export function CountUp({ value }: { value: string | number }) {
   const text = String(value);
   useBefore(() => {
     const el = at.current,
-      to = Number(text);
+      unit = text.endsWith("%") ? "%" : "",
+      to = Number(unit ? text.slice(0, -1) : text);
     if (!el || !Number.isFinite(to) || to === shown.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const decimals = (text.split(".")[1] || "").length;
+    const decimals = (text.replace("%", "").split(".")[1] || "").length;
     let stop = () => {},
       over = false;
     const settle = () => {
@@ -32,7 +33,7 @@ export function CountUp({ value }: { value: string | number }) {
       const run = animate(shown.current, to, {
         duration: 0.9,
         ease: [0.16, 1, 0.3, 1],
-        onUpdate: (n) => (el.textContent = n.toFixed(decimals)),
+        onUpdate: (n) => (el.textContent = n.toFixed(decimals) + unit),
         onComplete: settle,
       });
       stop = () => run.stop();

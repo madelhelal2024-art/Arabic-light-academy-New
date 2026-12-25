@@ -5007,6 +5007,10 @@ test("Parent dashboard: a full report per child with PDF, the community, the cla
   const report = pa.locator(".child-report").first();
   await expect(report).toBeVisible();
   await expect(report.locator(".cr-tiles")).toContainText("Remaining hours");
+  // Figures count up to the value itself, and the progress bar fills to it.
+  await expect(report.locator(".cr-tile").first().locator("b")).toHaveText(
+    String(seen.rows.filter((r: any) => r.kind === "attendance" && r.student === child.id && r.status === "Present" && !r.archived).length),
+  );
   const dl = pa.waitForEvent("download");
   await report.getByRole("button", { name: /Download the report/ }).click();
   expect((await dl).suggestedFilename()).toMatch(/^report-.*\.pdf$/);

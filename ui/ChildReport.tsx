@@ -7,6 +7,8 @@ import { CalendarDays, CheckCircle2, XCircle, Clock3, FileBadge, FileDown, Prese
 import type { Row } from "../lib/domain";
 import { activeLocale, tx } from "./i18n";
 import { courseProgress } from "./Learn";
+import { CountUp } from "./CountUp";
+import { Fill, Motion, Rise } from "./Motion";
 import { pdf } from "./Reports";
 import ReadingResults from "./ReadingResults";
 
@@ -57,12 +59,15 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
         <Icon />
       </i>
       <span>
-        <b>{value}</b>
+        <b>
+          <CountUp value={value} />
+        </b>
         <small>{tx(label)}</small>
       </span>
     </div>
   );
   return (
+    <Motion>
     <section className="panel stack child-report">
       <header className="row between cr-head">
         <div className="row">
@@ -85,6 +90,7 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
         {tile("Certificates", certs.length, FileBadge)}
       </div>
       <div className="cr-grid">
+        <Rise at={0}>
         <div className="cr-box">
           <h3>
             <CalendarDays /> {tx("Upcoming classes")}
@@ -103,6 +109,8 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
           ))}
           {!upcoming.length && <p className="empty">{tx("No upcoming classes")}</p>}
         </div>
+        </Rise>
+        <Rise at={1}>
         <div className="cr-box">
           <h3>
             <GraduationCap /> {tx("Levels and progress")}
@@ -114,12 +122,14 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
                 <b>{p.pct}%</b>
               </div>
               <div className="cr-bar">
-                <span style={{ width: p.pct + "%" }} />
+                <Fill pct={p.pct} />
               </div>
             </div>
           ))}
           {!progress.length && <p className="empty">{tx("Not enrolled yet")}</p>}
         </div>
+        </Rise>
+        <Rise at={2}>
         <div className="cr-box">
           <h3>
             <CheckCircle2 /> {tx("Attendance")}
@@ -132,6 +142,8 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
           ))}
           {!marks.length && <p className="empty">{tx("No attendance yet")}</p>}
         </div>
+        </Rise>
+        <Rise at={3}>
         <div className="cr-box">
           <h3>
             <Star /> {tx("Grades and exams")}
@@ -146,6 +158,7 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
           ))}
           {!grades.length && <p className="empty">{tx("No grades yet")}</p>}
         </div>
+        </Rise>
       </div>
       <ReadingResults rows={rows} users={users} child={child} />
       <div className="row cr-links">
@@ -157,5 +170,6 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
         </button>
       </div>
     </section>
+    </Motion>
   );
 }
