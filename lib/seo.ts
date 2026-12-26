@@ -9,6 +9,13 @@ import type { Crumb } from "./crumbs";
 const FAMILY = "/v18/family.webp";
 const FAMILY_SET =
   'srcset="/v18/family-800.webp 800w, /v18/family.webp 1600w" sizes="(max-width: 650px) 92vw, 58vw"';
+// The home hero picture spans the whole section on wide screens; smaller ones
+// take the plain photo, above or below the words.
+const WIDE = "/v18/family-wide.webp";
+const WIDE_SET = 'srcset="/v18/family-wide-1500.webp 1500w, /v18/family-wide.webp 2400w" sizes="100vw"';
+const NARROW_SET = 'srcset="/v18/family-800.webp 800w, /v18/family.webp 1600w" sizes="100vw"';
+const NARROW = "(max-width: 1279px)";
+const preloadSet = (set: string) => " " + set.replace("srcset=", "imagesrcset=").replace("sizes=", "imagesizes=");
 export type SeoInput = {
   origin: string; // https://example.com, no trailing slash
   lang: "en" | "ar";
@@ -146,10 +153,15 @@ export function seoHead(p: SeoInput, html: string) {
   // The main picture of the page is fetched first.
   const lcp = /<img\b[^>]*\bfetchpriority="high"[^>]*>/.exec(html)?.[0];
   const lcpSrc = lcp && /\bsrc="([^"]+)"/.exec(lcp)?.[1];
-  if (lcpSrc)
+  if (lcpSrc === WIDE)
+    tags.push(
+      '<link rel="preload" as="image" media="' + NARROW + '" href="' + FAMILY + '"' + preloadSet(NARROW_SET) + ' fetchpriority="high">',
+      '<link rel="preload" as="image" media="(min-width: 1280px)" href="' + WIDE + '"' + preloadSet(WIDE_SET) + ' fetchpriority="high">',
+    );
+  else if (lcpSrc)
     tags.push(
       '<link rel="preload" as="image" href="' + lcpSrc + '"' +
-        (lcpSrc === FAMILY ? " " + FAMILY_SET.replace("srcset=", "imagesrcset=").replace("sizes=", "imagesizes=") : "") +
+        (lcpSrc === FAMILY ? preloadSet(FAMILY_SET) : "") +
         ' fetchpriority="high">',
     );
   return tags.join("");
@@ -174,8 +186,11 @@ export function sizeImages(html: string) {
     const src = /\bsrc="([^"?#]+)/.exec(tag)?.[1];
     const wh = src && (sizes as Record<string, number[]>)[src];
     // Phones take the smaller copy of the large family picture.
-    const set = src === FAMILY ? " " + FAMILY_SET : "";
-    return wh ? tag.replace(/^<img\b/, '<img width="' + wh[0] + '" height="' + wh[1] + '"' + set) : tag;
+    const set = src === FAMILY ? " " + FAMILY_SET : src === WIDE ? " " + WIDE_SET : "";
+    const img = wh ? tag.replace(/^<img\b/, '<img width="' + wh[0] + '" height="' + wh[1] + '"' + set) : tag;
+    return src === WIDE
+      ? '<picture><source media="' + NARROW + '" width="1600" height="900" ' + NARROW_SET + ">" + img + "</picture>"
+      : img;
   });
 }
 

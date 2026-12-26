@@ -314,6 +314,7 @@ const descriptions: Record<string, [string, string]> = {
   "placement": ["Request a free placement test: tell us your learning preferences and our team will arrange an assessment and recommend the right level and program for you.", "اطلب تحديد المستوى مجانًا: أخبرنا بتفضيلاتك الدراسية وسيتواصل معك فريقنا لترتيب التقييم واقتراح المستوى والبرنامج المناسبين لك."],
   "book-class": ["Book a live online class in Arabic, the Qur'an, Tajweed or Islamic studies: choose the program, day and time that suit you, and our team will confirm with you.", "احجز حصة مباشرة أونلاين في اللغة العربية أو القرآن والتجويد أو الدراسات الإسلامية: اختر البرنامج واليوم والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد."],
   "contact": ["Contact Arabic Light Academy: send us a message or reach us on WhatsApp with questions about classes, programs, schedules and placement. We're here to help.", "تواصل مع أكاديمية نور العربية: أرسل رسالتك أو راسلنا على واتساب لأي سؤال عن الحصص والبرامج والمواعيد وتحديد المستوى. نحن هنا لمساعدتك."],
+  "privacy": ["How Arabic Light Academy collects, uses and protects your information and your child's, who can see it, how long we keep it and how to ask us to delete it.", "كيف تجمع أكاديمية نور العربية بياناتك وبيانات طفلك وتستخدمها وتحميها، ومن يطّلع عليها، ومدة حفظها، وكيف تطلب تصحيحها أو حذفها في أي وقت."],
   "faq": ["Answers to common questions about Arabic Light Academy: class duration and scheduling, monthly plans and hours, plan changes and arranging a trial or placement.", "إجابات الأسئلة الشائعة عن أكاديمية نور العربية: مدة الحصص ومواعيدها، والباقات والساعات الشهرية، وتغيير الباقة، وترتيب حصة تجريبية أو تحديد المستوى."],
   "blog": ["Articles and learning resources from Arabic Light Academy about learning Arabic, reading the Qur'an, Tajweed and Islamic studies for children and adults.", "مقالات وموارد تعليمية من أكاديمية نور العربية عن تعلّم اللغة العربية وقراءة القرآن الكريم والتجويد والدراسات الإسلامية للأطفال والكبار."],
   "bookstore": ["The Arabic Light Academy library: PDF and interactive books for learning Arabic and the Qur'an, read inside the platform with your account, with free lessons.", "مكتبة أكاديمية نور العربية: كتب PDF وكتب تفاعلية لتعلّم العربية والقرآن، تقرؤها داخل المنصة بحسابك، ومنها دروس مجانية تبدأ بها الآن."],
@@ -342,6 +343,7 @@ export const searchTitles: Record<string, [string, string]> = {
   "placement": ["Free Arabic & Quran Placement Test | Arabic Light Academy", "اختبار تحديد المستوى مجانًا | أكاديمية نور العربية"],
   "book-class": ["Book a Live Arabic or Quran Class | Arabic Light Academy", "احجز حصة مباشرة في العربية أو القرآن | أكاديمية نور العربية"],
   "contact": ["Contact Us: Arabic & Quran Classes | Arabic Light Academy", "تواصل معنا: حصص العربية والقرآن | أكاديمية نور العربية"],
+  "privacy": ["Privacy Policy | Arabic Light Academy", "سياسة الخصوصية | أكاديمية نور العربية"],
   "faq": ["Frequently Asked Questions | Arabic Light Academy", "الأسئلة الشائعة | أكاديمية نور العربية"],
   "blog": ["Arabic & Quran Learning Blog | Arabic Light Academy", "مدونة تعلّم العربية والقرآن | أكاديمية نور العربية"],
   "bookstore": ["Arabic & Quran Books Library | Arabic Light Academy", "مكتبة كتب العربية والقرآن | أكاديمية نور العربية"],
@@ -354,6 +356,8 @@ export function initialPage(slug: string, post = false): Page {
       ? "Arabic Light Academy"
       : slug === "book-class"
       ? "Book a Live Class"
+      : slug === "privacy"
+      ? "Privacy Policy"
       : slug.replaceAll("-", " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const spec = Object.hasOwn(builtins, slug) ? builtins[slug] : null;
   return {
@@ -367,6 +371,7 @@ export function initialPage(slug: string, post = false): Page {
           islamic: "الدراسات الإسلامية",
           placement: "تحديد المستوى",
           "book-class": "احجز حصة مباشرة",
+          privacy: "سياسة الخصوصية",
           bookstore: "المكتبة",
           courses: "الدورات",
           signup: "إنشاء حساب",
@@ -408,7 +413,7 @@ export function renewed(page: Page): Page {
         b.en.length !== templates[b.type].texts.length
       )
         return { ...block(b.type, b.key), style: b.style };
-      if (b.type === "home-0" && b.images[0] === "/v18/1.webp")
+      if (b.type === "home-0" && ["/v18/1.webp", "/v18/family.webp"].includes(b.images[0]))
         return { ...b, images: templates["home-0"].images };
       return b;
     }),

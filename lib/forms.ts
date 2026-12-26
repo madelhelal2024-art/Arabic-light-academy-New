@@ -84,7 +84,9 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
     (kind === "booking"
       ? t("We use these details only to arrange your class.", "نستخدم هذه البيانات لترتيب حصتك فقط.")
       : t("We use these details only to answer your request.", "نستخدم هذه البيانات للرد على طلبك فقط.")) +
-    '</p><button class="btn" type="submit">' +
+    ' <a href="' + (ar ? "/ar" : "") + '/privacy">' +
+    t("Privacy Policy", "سياسة الخصوصية") +
+    '</a></p><button class="btn" type="submit">' +
     (kind === "booking" ? t("Book my live class", "احجز حصتي المباشرة") : t("Send request", "إرسال الطلب")) +
     '</button><p role="status"></p></div>'
   );

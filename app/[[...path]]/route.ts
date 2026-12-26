@@ -622,8 +622,8 @@ function signupForm(lang: "en" | "ar", user: User | undefined, course: string) {
       : "") +
     "<small>" +
     (ar
-      ? 'لديك حساب؟ <a href="/login">سجّل الدخول</a>. بإنشاء الحساب توافق على <a href="/ar/policies">السياسات والشروط</a>.'
-      : 'Already have an account? <a href="/login">Sign in</a>. By creating an account you accept the <a href="/policies">policies and terms</a>.') +
+      ? 'لديك حساب؟ <a href="/login">سجّل الدخول</a>. بإنشاء الحساب توافق على <a href="/ar/policies">السياسات والشروط</a> و<a href="/ar/privacy">سياسة الخصوصية</a>.'
+      : 'Already have an account? <a href="/login">Sign in</a>. By creating an account you accept the <a href="/policies">policies and terms</a> and the <a href="/privacy">Privacy Policy</a>.') +
     "</small></form>" +
     '<aside class="signup-steps"><h2>' +
     (ar ? "ماذا يحدث بعد التسجيل؟" : "What happens next?") +

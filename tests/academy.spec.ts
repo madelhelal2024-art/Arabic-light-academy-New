@@ -5481,3 +5481,42 @@ test("the joining steps: level, placement test, free class, then registration", 
   const hrefs = await page.locator(".ala-steps .card a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
   expect(hrefs).toEqual(["/programs", "/placement", "/book-class", "/signup"]);
 });
+
+test("the home hero picture spans the whole section, clear of the words", async ({ page }) => {
+  for (const [path, width] of [["/", 1366], ["/ar", 1366], ["/", 1280], ["/", 820], ["/ar", 390]] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(path);
+    // The words slide into place first.
+    await page.waitForTimeout(1500);
+    const seen = await page.evaluate(() => {
+      const box = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+      const hero = box(".ala-hero"), art = box(".ala-hero-art"), last = box(".ala-hero .actions a:last-child");
+      return {
+        view: document.documentElement.clientWidth,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        left: art.left,
+        width: art.width,
+        whole: last.bottom <= hero.bottom,
+        photo: document.querySelector<HTMLImageElement>(".ala-hero-art img")!.currentSrc,
+      };
+    });
+    expect(seen).toMatchObject({ overflow: 0, left: 0, width: seen.view, whole: true });
+    expect(seen.photo).toContain(width >= 1280 ? "/v18/family-wide" : "/v18/family");
+    if (width < 1280) expect(seen.photo).not.toContain("wide");
+  }
+});
+
+test("the privacy policy is published in both languages and linked where details are given", async ({ page }) => {
+  for (const [at, title, children] of [["/privacy", "Privacy Policy", "Children’s privacy"], ["/ar/privacy", "سياسة الخصوصية", "خصوصية الأطفال"]] as const) {
+    expect((await page.goto(at))!.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.getByRole("heading", { name: children })).toBeVisible();
+    await expect(page.locator(".ala-policy")).not.toContainText("__");
+    for (const from of ["/", "/signup", "/book-class", "/placement", "/contact"]) {
+      const html = await (await page.request.get(at.startsWith("/ar") ? ("/ar" + from).replace(/\/$/, "") : from)).text();
+      expect(html, from).toContain('href="' + at + '"');
+    }
+  }
+  const terms = await (await page.request.get("/policies")).text();
+  expect(terms).not.toContain("placeholder");
+});

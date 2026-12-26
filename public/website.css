@@ -633,6 +633,37 @@ html[dir="rtl"] .ala-hero-grid > div:first-child {
 @media (min-width: 651px) and (max-width: 1023px) {
   .ala-hero-art { align-self: center; aspect-ratio: 16 / 9; min-height: 0; }
 }
+/* Home hero: the picture spans the whole section, edge to edge. Its empty,
+   light side is where the words sit: right in Arabic, and mirrored to the left
+   in English. A picture chosen in the Website Studio keeps the frame above. */
+.ala-hero-art picture { display: contents; }
+@media (min-width: 1280px) {
+  .ala-hero:has(img[src^="/v18/family-wide"]) { position: relative; isolation: isolate; display: grid; align-items: center; background: #faf5ef; min-height: min(33.92vw, 760px); width: 100%; }
+  .ala-hero:has(img[src^="/v18/family-wide"])::before { display: none; }
+  .ala-hero:has(img[src^="/v18/family-wide"]) .ala-hero-grid { position: static; width: 100%; max-width: none; min-height: 0; padding: 0 max(40px, 3.4vw); grid-template-columns: minmax(0, 38%); }
+  .ala-hero:has(img[src^="/v18/family-wide"]) .ala-hero-grid > div:first-child { padding: 24px 0; position: relative; }
+  .ala-hero:has(img[src^="/v18/family-wide"]) h1 { font-size: clamp(2.2rem, 3.5vw, 4.2rem); }
+  .ala-hero:has(img[src^="/v18/family-wide"]) .actions { gap: 10px; }
+  .ala-hero .ala-hero-art:has(img[src^="/v18/family-wide"]) { position: absolute; inset: 0; z-index: -1; margin: 0; min-height: 0; border-radius: 0; box-shadow: none; }
+  .ala-hero-art img[src^="/v18/family-wide"] { object-position: 0 30%; }
+  html[dir="ltr"] .ala-hero-art img[src^="/v18/family-wide"] { scale: -1 1; }
+}
+@media (max-width: 1279px) {
+  .ala-hero:has(img[src^="/v18/family-wide"]) .ala-hero-grid { grid-template-columns: minmax(0, 1fr); padding: 0; max-width: none; }
+  .ala-hero:has(img[src^="/v18/family-wide"]) .ala-hero-grid > div:first-child { padding: 28px max(20px, 4vw); }
+  .ala-hero .ala-hero-art:has(img[src^="/v18/family-wide"]) { margin: 0; border-radius: 0; box-shadow: none; aspect-ratio: 16 / 9; min-height: 0; }
+  .ala-hero-art img[src^="/v18/family-wide"] { border-radius: 0; object-position: 0 50%; }
+}
+@media (min-width: 1280px) and (max-width: 1365px) {
+  .ala-hero:has(img[src^="/v18/family-wide"]) .actions .btn { padding-inline: 15px; font-size: 15px; }
+}
+/* Privacy policy: one readable column. */
+.ala-policy { max-width: 820px; line-height: 1.8; }
+.ala-policy h2 { font-size: 1.45rem; margin: 34px 0 8px; }
+.ala-policy p { max-width: none; }
+.ala-policy ul { margin: 8px 0 0; padding-inline-start: 22px; }
+.ala-policy li { margin-bottom: 7px; }
+.ala-policy .actions { margin-top: 18px; }
 /* Home: room between the hero and the about summary */
 .ala-about-compact {
   padding: 48px 0 24px;
