@@ -5520,3 +5520,16 @@ test("the privacy policy is published in both languages and linked where details
   const terms = await (await page.request.get("/policies")).text();
   expect(terms).not.toContain("placeholder");
 });
+
+test("the design’s photos load, in their own shape, with a small copy for phones", async ({ page }) => {
+  for (const [path, picture] of [["/tajweed", ".ala-intro > img"], ["/contact", ".v7-map img"], ["/ar/islamic", ".ala-hero-art img"]] as const) {
+    await page.goto(path);
+    const img = page.locator(picture).first();
+    // The hero picture keeps moving gently, so it is never "stable".
+    await img.evaluate((i) => i.scrollIntoView());
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
+    const box = (await img.boundingBox())!;
+    expect(box.width / box.height, path).toBeGreaterThan(1.2);
+    expect(await img.getAttribute("srcset")).toMatch(/-640\.webp 640w, \S+\.webp\?v=2 \d+w/);
+  }
+});

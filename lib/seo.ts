@@ -15,7 +15,7 @@ const WIDE = "/v18/family-wide.webp";
 const WIDE_SET = 'srcset="/v18/family-wide-1500.webp 1500w, /v18/family-wide.webp 2400w" sizes="100vw"';
 const NARROW_SET = 'srcset="/v18/family-800.webp 800w, /v18/family.webp 1600w" sizes="100vw"';
 const NARROW = "(max-width: 1279px)";
-const preloadSet = (set: string) => " " + set.replace("srcset=", "imagesrcset=").replace("sizes=", "imagesizes=");
+const preloadSet = (set: string) => set && " " + set.replace("srcset=", "imagesrcset=").replace("sizes=", "imagesizes=");
 export type SeoInput = {
   origin: string; // https://example.com, no trailing slash
   lang: "en" | "ar";
@@ -161,10 +161,23 @@ export function seoHead(p: SeoInput, html: string) {
   else if (lcpSrc)
     tags.push(
       '<link rel="preload" as="image" href="' + lcpSrc + '"' +
-        (lcpSrc === FAMILY ? preloadSet(FAMILY_SET) : "") +
+        preloadSet(/\bsrcset="[^"]*" sizes="[^"]*"/.exec(lcp!)?.[0] || "") +
         ' fetchpriority="high">',
     );
   return tags.join("");
+}
+
+// The design's photos that have a small copy (name-640.webp) offer both. The
+// large file kept its name when the photos were replaced (December 2026), so
+// its address carries a version: browsers hold pictures for a month.
+const PHOTOS = "?v=2";
+function photoSet(src: string, w: number, main: boolean) {
+  // The sunset strip beside "Are you ready to start?".
+  if (/^\/v18\/(6|16|68|80)\.webp$/.test(src)) return ' srcset="' + src + PHOTOS + " " + w + 'w" sizes="25vw"';
+  const small = src.replace(".webp", "-640.webp");
+  return Object.hasOwn(sizes, small)
+    ? ' srcset="' + small + " 640w, " + src + PHOTOS + " " + w + 'w" sizes="(max-width: 650px) 92vw, ' + (main ? "58vw" : "40vw") + '"'
+    : "";
 }
 
 // Width and height on the site's own pictures, so the page does not jump
@@ -186,7 +199,7 @@ export function sizeImages(html: string) {
     const src = /\bsrc="([^"?#]+)/.exec(tag)?.[1];
     const wh = src && (sizes as Record<string, number[]>)[src];
     // Phones take the smaller copy of the large family picture.
-    const set = src === FAMILY ? " " + FAMILY_SET : src === WIDE ? " " + WIDE_SET : "";
+    const set = src === FAMILY ? " " + FAMILY_SET : src === WIDE ? " " + WIDE_SET : wh ? photoSet(src!, wh[0], /fetchpriority="high"/.test(tag)) : "";
     const img = wh ? tag.replace(/^<img\b/, '<img width="' + wh[0] + '" height="' + wh[1] + '"' + set) : tag;
     return src === WIDE
       ? '<picture><source media="' + NARROW + '" width="1600" height="900" ' + NARROW_SET + ">" + img + "</picture>"

@@ -1201,7 +1201,7 @@ abbr[title] { text-decoration: none; border: 0; cursor: pointer; }
 
 /* Programme pages: intro with a picture, audience cards, topics, FAQ. */
 .ala-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
-.ala-intro > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
+.ala-intro > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
 .ala-intro-text h2 { margin: 0 0 14px; }
 .ala-intro-text p { margin: 0 0 12px; line-height: 1.8; }
 .ala-list { margin: 4px 0 14px; padding-inline-start: 22px; line-height: 1.9; }
@@ -1882,3 +1882,7 @@ html[data-theme="dark"] .volume-book { --spot-tone: #f0a070; }
 .surah-card.lifted { visibility: hidden; }
 .surah-body .go.start { justify-self: start; margin: -8px; padding: 8px; }
 @media (prefers-reduced-motion: reduce) { .surah-window::backdrop { animation: none; } }
+/* Pictures carry their real width and height, so these keep their own shape. */
+.v7-map img { height: auto; }
+/* The sunset strip fills the band without making it taller, mosque in view. */
+.ref-cta > img, .v7-cta > img, .course-cta > img { height: auto; contain: size; align-self: stretch; object-fit: cover; object-position: 15% 100%; }

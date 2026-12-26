@@ -1676,7 +1676,7 @@
         "/pricing"
       ],
       "images": [
-        "/v18/60.webp"
+        "/v18/islamic-studies.webp"
       ],
       "alts": [
         "academy learning scene"
@@ -2060,7 +2060,7 @@
       ],
       "images": [
         "/v18/76.webp",
-        "/v18/77.webp"
+        "/v18/small-group.webp"
       ],
       "alts": [
         "individual learning",
@@ -2585,7 +2585,7 @@
       ],
       "links": [],
       "images": [
-        "/v18/family.webp"
+        "/v18/placement.webp"
       ],
       "alts": [
         "academy learning scene"
@@ -2705,10 +2705,10 @@
         "/pricing"
       ],
       "images": [
-        "/v18/3.webp"
+        "/v18/quranic-arabic.webp"
       ],
       "alts": [
-        "Qur’anic Arabic lesson"
+        "teacher and learner"
       ],
       "label": "Home",
       "ar": [
@@ -3044,7 +3044,7 @@
         "/v18/66.webp",
         "/v18/72.webp",
         "/v18/77.webp",
-        "/v18/1.webp",
+        "/v18/western-family.webp",
         "/v18/28.webp"
       ],
       "alts": [
